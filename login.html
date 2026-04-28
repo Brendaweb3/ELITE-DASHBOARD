@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conciergerie Hub - Espace Sécurisé</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #111827;
+            --accent: #d4af37;
+            --bg-color: #f8fafc;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: var(--bg-color);
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+                radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
+            background-size: cover;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .login-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 3rem;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.2) inset;
+            text-align: center;
+        }
+
+        .logo {
+            font-family: 'Manrope', sans-serif;
+            font-weight: 800;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            color: var(--accent);
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        .input-group {
+            margin-bottom: 1.25rem;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            background: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .input-group input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.1);
+        }
+
+        .password-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 1rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: color 0.2s;
+            padding: 5px;
+        }
+
+        .password-toggle:hover {
+            color: var(--accent);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 12px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 0.5rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(17, 24, 39, 0.3);
+        }
+        
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .error-message {
+            background: #fef2f2;
+            color: #ef4444;
+            padding: 1rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            border: 1px solid #fecaca;
+            display: none;
+        }
+
+        .toggle-link {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .toggle-link a {
+            color: var(--primary);
+            font-weight: 700;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .toggle-link a:hover {
+            text-decoration: underline;
+        }
+        
+        .loader {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid white;
+            border-bottom-color: transparent;
+            border-radius: 50%;
+            display: inline-block;
+            box-sizing: border-box;
+            animation: rotation 1s linear infinite;
+        }
+
+        @keyframes rotation {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="logo"><i class="fa-solid fa-crown"></i> AJ ELITE</div>
+        <p class="subtitle" id="form-subtitle">Premium Conciergerie - Espace Membre</p>
+
+        <div class="error-message" id="login-error"></div>
+
+        <div class="input-group">
+            <label for="login-email">Adresse Email</label>
+            <input type="email" id="login-email" placeholder="contact@agence.com" autocomplete="email">
+        </div>
+
+        <div class="input-group">
+            <label for="login-password">Mot de passe</label>
+            <div class="password-wrapper">
+                <input type="password" id="login-password" placeholder="••••••••" autocomplete="current-password">
+                <i class="fa-solid fa-eye password-toggle" id="toggle-password-visibility"></i>
+            </div>
+        </div>
+
+        <button class="btn-primary" id="login-btn">
+            <span id="btn-text">Se connecter</span>
+        </button>
+
+        <div class="toggle-link">
+            <span id="toggle-text">Nouveau sur le Hub ?</span> 
+            <a href="#" id="toggle-signup">Créer un compte</a>
+        </div>
+
+        <div class="toggle-link" id="forgot-password-container" style="margin-top: 5px;">
+            <a href="#" id="forgot-password" style="font-size: 0.75rem; color: #94a3b8;">Mot de passe oublié ?</a>
+        </div>
+    </div>
+
+    <!-- FIREBASE SAAS INTEGRATION -->
+    <!-- FIREBASE COMPAT SDKS -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-auth-compat.js"></script>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyBFRVifo9H8T6wfgDwEtlOsDh7YdUlfWxY",
+            authDomain: "consierge-hub.firebaseapp.com",
+            projectId: "consierge-hub",
+            storageBucket: "consierge-hub.firebasestorage.app",
+            messagingSenderId: "538548341288",
+            appId: "1:538548341288:web:b5d0316cdcee574b2b031d",
+            measurementId: "G-1DK2J7K9ST"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+
+        // UI Elements
+        const loginBtn = document.getElementById('login-btn');
+        const btnText = document.getElementById('btn-text');
+        const loginEmail = document.getElementById('login-email');
+        const loginPass = document.getElementById('login-password');
+        const loginError = document.getElementById('login-error');
+        const toggleSignup = document.getElementById('toggle-signup');
+        const toggleText = document.getElementById('toggle-text');
+        
+        let isSignup = false;
+
+        // Password visibility toggle
+        const togglePasswordBtn = document.getElementById('toggle-password-visibility');
+        togglePasswordBtn.addEventListener('click', () => {
+            const type = loginPass.getAttribute('type') === 'password' ? 'text' : 'password';
+            loginPass.setAttribute('type', type);
+            togglePasswordBtn.classList.toggle('fa-eye');
+            togglePasswordBtn.classList.toggle('fa-eye-slash');
+        });
+
+        // Redirect if already logged in
+        auth.onAuthStateChanged((user) => {
+            console.log("Auth State Changed:", user ? user.email : "Logged Out");
+            if (user) {
+                window.location.replace('index.html');
+            }
+        });
+
+        toggleSignup.addEventListener('click', (e) => {
+            e.preventDefault();
+            isSignup = !isSignup;
+            btnText.innerText = isSignup ? "Créer mon espace SaaS" : "Se connecter";
+            toggleText.innerText = isSignup ? "Vous avez déjà un compte ?" : "Nouveau sur le Hub ?";
+            toggleSignup.innerText = isSignup ? "Se connecter" : "Créer un compte";
+            loginError.style.display = 'none';
+        });
+
+        loginBtn.addEventListener('click', async () => {
+            let email = loginEmail.value.trim().toLowerCase();
+            const password = loginPass.value;
+            
+            // --- AJ ELITE CEO BYPASS ---
+            if (email === "ajeliteconciergerie@gmail.com") {
+                email = "ajeliteconciergerie_ceo@gmail.com";
+            }
+
+            if(!email || !password) {
+                showError("Veuillez remplir tous les champs.");
+                return;
+            }
+
+            loginError.style.display = 'none';
+            btnText.innerText = "Chargement...";
+            loginBtn.disabled = true;
+
+            try {
+                if(isSignup) {
+                    await auth.createUserWithEmailAndPassword(email, password);
+                } else {
+                    await auth.signInWithEmailAndPassword(email, password);
+                }
+            } catch(e) {
+                console.error("Auth Error:", e);
+                showError(translateFirebaseError(e.code));
+                btnText.innerText = isSignup ? "Créer mon espace SaaS" : "Se connecter";
+                loginBtn.disabled = false;
+            }
+        });
+
+        document.getElementById('forgot-password').addEventListener('click', async (e) => {
+            e.preventDefault();
+            const email = loginEmail.value.trim();
+            if (!email) {
+                showError("Veuillez entrer votre email d'abord.");
+                return;
+            }
+            try {
+                await auth.sendPasswordResetEmail(email);
+                alert("Email de réinitialisation envoyé !");
+            } catch (e) {
+                showError(e.message);
+            }
+        });
+
+        function showError(msg) {
+            loginError.textContent = msg;
+            loginError.style.display = 'block';
+        }
+
+        function translateFirebaseError(code) {
+            switch(code) {
+                case 'auth/invalid-email': return "L'adresse email n'est pas valide.";
+                case 'auth/user-disabled': return "Ce compte a été désactivé.";
+                case 'auth/user-not-found': return "Aucun compte trouvé.";
+                case 'auth/wrong-password': return "Mot de passe incorrect.";
+                case 'auth/email-already-in-use': return "Email déjà utilisé.";
+                case 'auth/weak-password': return "Mot de passe trop court.";
+                default: return "Erreur d'authentification (" + code + ")";
+            }
+        }
+    </script>
+</body>
+</html>

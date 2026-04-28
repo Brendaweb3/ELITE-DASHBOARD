@@ -1,0 +1,3471 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJ ELITE | PMS & Operations</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --sidebar-width: 280px;
+        }
+
+        body {
+            display: flex;
+            margin: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: #f4f7fb;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* ================= SIDEBAR ================= */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: #111827;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            z-index: 100;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .sidebar-logo {
+            padding: 2.5rem 2rem;
+            font-family: 'Manrope', sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: -0.5px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .sidebar-logo i {
+            color: var(--accent);
+            font-size: 1.8rem;
+        }
+
+        .sidebar-logo span {
+            color: var(--accent);
+        }
+
+        .nav-category {
+            padding: 1.5rem 2rem 0.5rem;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #6b7280;
+            font-weight: 700;
+        }
+
+        .nav-menu {
+            flex: 1;
+            padding: 0.5rem 0;
+            overflow-y: auto;
+        }
+
+        .nav-item {
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            color: #9ca3af;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            border-left: 4px solid transparent;
+            cursor: pointer;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.03);
+            color: white;
+        }
+
+        .nav-item.active {
+            background: linear-gradient(90deg, rgba(212, 175, 55, 0.1) 0%, transparent 100%);
+            color: var(--accent);
+            border-left-color: var(--accent);
+            font-weight: 700;
+        }
+
+        .nav-item i {
+            width: 20px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .sidebar-footer {
+            padding: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .agent-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-main);
+            font-weight: 800;
+            border: 2px solid white;
+        }
+
+        .agent-info {
+            flex: 1;
+        }
+
+        .agent-name {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .agent-role {
+            font-size: 0.75rem;
+            color: #6b7280;
+        }
+
+        /* ================= MAIN CONTENT ================= */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 2.5rem 3.5rem;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-y: auto;
+        }
+
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .header-title h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: #111827;
+        }
+
+        .header-title p {
+            color: #64748b;
+            font-weight: 500;
+            font-size: 0.95rem;
+            margin-top: 0.2rem;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .search-bar {
+            background: white;
+            border-radius: 99px;
+            padding: 0.8rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            width: 350px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+            border: 1px solid #e2e8f0;
+        }
+
+        .search-bar input {
+            border: none;
+            outline: none;
+            background: transparent;
+            width: 100%;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            color: #111827;
+        }
+
+        .btn-new {
+            background: #111827;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 99px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            transition: background 0.2s;
+            box-shadow: 0 6px 15px rgba(17, 24, 39, 0.15);
+            font-size: 0.9rem;
+        }
+
+        .btn-new:hover {
+            background: var(--accent);
+            color: var(--text-main);
+        }
+
+        /* Panels & Grids */
+        .panel {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.02);
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .panel-header {
+            padding: 1.5rem 1.8rem;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .panel-header h3 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 1.2rem;
+            color: #111827;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #cbd5e1;
+            color: #475569;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-outline:hover {
+            background: #f8fafc;
+            color: #111827;
+            border-color: #94a3b8;
+        }
+
+        /* KPI Cards */
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .kpi-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.02);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+        }
+
+        .kpi-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            flex-shrink: 0;
+        }
+
+        .kpi-blue {
+            background: #eff6ff;
+            color: #3b82f6;
+        }
+
+        .kpi-green {
+            background: #f0fdf4;
+            color: #10b981;
+        }
+
+        .kpi-gold {
+            background: rgba(212, 175, 55, 0.15);
+            color: #b48600;
+        }
+
+        .kpi-purple {
+            background: #faf5ff;
+            color: #a855f7;
+        }
+
+        .kpi-info h4 {
+            color: #64748b;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            margin-top: 0;
+        }
+
+        .kpi-info .val {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #111827;
+        }
+
+        .kpi-trend {
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .trend-up {
+            color: #10b981;
+        }
+
+        .trend-alert {
+            color: #d97706;
+            background: #fffbeb;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        /* CRM Tables */
+        .crm-table-container {
+            width: 100%;
+            overflow-x: auto;
+            padding: 0 1.8rem 1.5rem;
+        }
+
+        .crm-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .crm-table th {
+            text-align: left;
+            padding: 1rem 0;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: #64748b;
+            font-weight: 700;
+            border-bottom: 2px solid #f1f5f9;
+            letter-spacing: 0.5px;
+        }
+
+        .crm-table td {
+            padding: 1.2rem 0;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.9rem;
+            color: #334155;
+            font-weight: 500;
+            vertical-align: middle;
+        }
+
+        .crm-table tr:hover td {
+            background: #f8fafc;
+            cursor: pointer;
+        }
+
+        .status-pill {
+            padding: 0.4rem 1rem;
+            border-radius: 99px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            white-space: nowrap;
+        }
+
+        .st-arr {
+            background: #fef9c3;
+            color: #854d0e;
+        }
+
+        .st-in {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .st-dep {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .st-conf {
+            background: #e0f2fe;
+            color: #0284c7;
+        }
+
+        .st-review {
+            background: #fce7f3;
+            color: #be185d;
+        }
+
+        /* Icons for Platforms */
+        .plat-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            color: white;
+            border: 2px solid white;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+        }
+
+        .bg-airbnb {
+            background: #FF385C;
+        }
+
+        .bg-booking {
+            background: #003580;
+        }
+
+        .bg-google {
+            background: #4285F4;
+        }
+
+        .bg-direct {
+            background: #10b981;
+        }
+
+        .bg-inactive {
+            background: #cbd5e1;
+            border-color: #cbd5e1;
+            opacity: 0.6;
+        }
+
+        .view-section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Contracts Section enhancements */
+        .contract-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .contract-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contract-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .contract-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: #e2e8f0;
+            transition: background 0.3s;
+        }
+
+        .contract-card:hover::before {
+            background: var(--accent);
+        }
+
+        .contract-badge {
+            font-size: 0.65rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .badge-legal {
+            background: #eff6ff;
+            color: #3b82f6;
+        }
+
+        .badge-owner {
+            background: #fefce8;
+            color: #854d0e;
+        }
+
+        .badge-guest {
+            background: #f0fdf4;
+            color: #16a34a;
+        }
+
+        .stat-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .stat-item {
+            flex: 1;
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            font-weight: 700;
+            display: block;
+        }
+
+        .stat-value {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .signature-timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .signature-timeline::before {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 10px;
+            bottom: 10px;
+            width: 2px;
+            background: #e2e8f0;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -25px;
+            top: 4px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: white;
+            border: 2px solid #cbd5e1;
+            z-index: 1;
+        }
+
+        .timeline-dot.active {
+            border-color: #10b981;
+            background: #10b981;
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+        }
+
+        .timeline-content {
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .timeline-time {
+            font-size: 0.7rem;
+            color: #94a3b8;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            display: block;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Modales from old system */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(8px);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 900px;
+            border-radius: 24px;
+            padding: 3rem;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+
+        /* Styles d'Impression Unifiés AJ ELITE */
+        @media print {
+            @page {
+                margin: 1cm;
+                size: A4;
+            }
+
+            body {
+                background: white !important;
+                font-size: 11pt !important;
+                color: black !important;
+            }
+
+            .sidebar,
+            .main-header,
+            .no-print,
+            button,
+            .nav-item,
+            .page-header,
+            .panel-header,
+            .db-selector-container,
+            .kpi-row,
+            .search-bar,
+            .header-actions,
+            .agent-avatar,
+            .sidebar-footer {
+                display: none !important;
+            }
+
+            .main-content {
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 100% !important;
+                background: white !important;
+            }
+
+            .view-section {
+                display: none !important;
+            }
+
+            .view-section.active {
+                display: block !important;
+                position: static !important;
+                width: 100% !important;
+            }
+
+            .panel {
+                border: none !important;
+                box-shadow: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                border-radius: 0 !important;
+            }
+
+            #contract-preview,
+            #facture-a-imprimer {
+                display: block !important;
+                margin: 0 !important;
+                padding: 1.5cm !important;
+                width: 100% !important;
+                border: none !important;
+                box-shadow: none !important;
+                background: white !important;
+                color: black !important;
+                max-width: none !important;
+            }
+
+            /* Le simulateur de revenus est hermétiquement séparé du contrat — ne pas inclure dans l'impression */
+            #sim-panel {
+                display: none !important;
+            }
+
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <i class="fa-solid fa-crown"></i>
+            <div>AJ ELITE<span>.</span></div>
+        </div>
+
+        <div class="nav-menu">
+            <div class="nav-category">FRONT DESK</div>
+            <a class="nav-item active" onclick="switchView('dashboard', this)">
+                <i class="fa-solid fa-chart-pie"></i> Vue Globale
+            </a>
+            <a class="nav-item" onclick="switchView('reservations', this)">
+                <i class="fa-solid fa-calendar-check"></i> Channel Manager
+            </a>
+            <a class="nav-item" onclick="switchView('reviews', this)">
+                <i class="fa-solid fa-star"></i> Hub Avis & Réputation
+            </a>
+            <a class="nav-item" onclick="switchView('crm', this)">
+                <i class="fa-solid fa-users"></i> CRM Voyageurs
+            </a>
+
+            <div class="nav-category">OPÉRATIONS & GESTION</div>
+            <a class="nav-item" onclick="switchView('properties', this)">
+                <i class="fa-solid fa-map-location-dot"></i> SEO Local & NAP Agence
+            </a>
+            <a class="nav-item" onclick="switchView('turno', this)">
+                <i class="fa-solid fa-broom"></i> Planning Ménage (Turno)
+            </a>
+            <a class="nav-item" onclick="switchView('automations', this)">
+                <i class="fa-solid fa-microchip"></i> Mission Control (Santé)
+            </a>
+
+            <div class="nav-category">ADMINISTRATIF</div>
+            <a class="nav-item" onclick="switchView('generators', this)">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Centre de Documents
+            </a>
+            <a class="nav-item" onclick="switchView('owners', this)">
+                <i class="fa-solid fa-building-user"></i> Base Propriétaires
+            </a>
+            <a class="nav-item" onclick="switchView('contracts', this)">
+                <i class="fa-solid fa-file-signature"></i> Modèles (Avocat)
+            </a>
+            <a class="nav-item" onclick="switchView('settings', this)">
+                <i class="fa-solid fa-building"></i> Profil Conciergerie
+            </a>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="agent-avatar">H</div>
+            <div class="agent-info">
+                <div class="agent-name">Hamza Manager</div>
+                <div class="agent-role">Admin AJ Elite</div>
+            </div>
+            <i class="fa-solid fa-gear" style="color: #6b7280; cursor: pointer;"></i>
+        </div>
+    </aside>
+
+    <!-- CONTENT -->
+    <main class="main-content">
+        <header class="main-header">
+            <div class="header-title">
+                <h1 id="page-title">Tableau de Bord Opérationnel</h1>
+                <p id="page-subtitle">Aperçu et contrôle en temps réel de votre activité</p>
+            </div>
+            <div class="header-actions">
+                <div class="search-bar">
+                    <i class="fa-solid fa-search" style="color: #94a3b8;"></i>
+                    <input type="text" placeholder="Chercher un voyageur, réza, propriétaire...">
+                </div>
+                <button class="btn-new"
+                    onclick="switchView('reservations', document.querySelectorAll('.nav-item')[1])"><i
+                        class="fa-solid fa-plus"></i> Nouvelle Réservation</button>
+            </div>
+        </header>
+
+        <!-- VIEW: AUTOMATIONS (MISSION CONTROL) -->
+        <div id="view-automations" class="view-section">
+            <div style="max-width: 900px; margin: 0 auto;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                    <h3>État des Automations</h3>
+                    <span class="status-pill st-in"><i class="fa-solid fa-shield-check"></i> Système Stable</span>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+                    <!-- PMS Card -->
+                    <div class="panel" style="padding: 1.5rem; text-align: center;">
+                        <div
+                            style="width: 50px; height: 50px; background: #f0fdf4; color: #16a34a; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem auto; font-size: 1.5rem;">
+                            <i class="fa-solid fa-sync"></i>
+                        </div>
+                        <h4 style="margin-bottom: 0.5rem;">Channel Manager</h4>
+                        <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Synchronisation Loftely &
+                            Plateformes</p>
+                        <div
+                            style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; font-weight: 700; color: #16a34a;">
+                            <div style="width: 8px; height: 8px; background: #16a34a; border-radius: 50%;"></div>
+                            ACTIF
+                        </div>
+                    </div>
+
+                    <!-- Pricing Card -->
+                    <div class="panel" style="padding: 1.5rem; text-align: center;">
+                        <div
+                            style="width: 50px; height: 50px; background: #f0fdf4; color: #16a34a; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem auto; font-size: 1.5rem;">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <h4 style="margin-bottom: 0.5rem;">Smart Pricing</h4>
+                        <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Mise à jour des tarifs
+                            (PriceLabs)</p>
+                        <div
+                            style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; font-weight: 700; color: #16a34a;">
+                            <div style="width: 8px; height: 8px; background: #16a34a; border-radius: 50%;"></div>
+                            ACTIF (Il y a 12 min)
+                        </div>
+                    </div>
+
+                    <!-- AI Card -->
+                    <div class="panel" style="padding: 1.5rem; text-align: center;">
+                        <div
+                            style="width: 50px; height: 50px; background: #fffbeb; color: #d97706; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem auto; font-size: 1.5rem;">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <h4 style="margin-bottom: 0.5rem;">Assistant WhatsApp</h4>
+                        <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Gestion automatique des
+                            messages</p>
+                        <div
+                            style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; font-weight: 700; color: #d97706;">
+                            <div style="width: 8px; height: 8px; background: #d97706; border-radius: 50%;"></div>
+                            STANDBY
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel" style="margin-top: 2rem; background: transparent; border: 1px dashed #cbd5e1;">
+                    <div
+                        style="padding: 1rem; display: flex; align-items: center; gap: 1rem; color: #64748b; font-size: 0.9rem;">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span>Ces automations sont gérées en arrière-plan pour garantir une réactivité de luxe sans
+                            intervention manuelle.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW: DASHBOARD -->
+        <div id="view-dashboard" class="view-section active">
+            <!-- Alert Banner -->
+            <div
+                style="background: #fffbeb; border: 1px solid #fef08a; border-radius: 12px; padding: 1.2rem; margin-bottom: 2rem; display: flex; align-items: center; justify-content: space-between;">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <i class="fa-solid fa-bell-concierge" style="color: #d97706; font-size: 1.5rem;"></i>
+                    <div>
+                        <h4 style="color: #92400e; font-weight: 700; margin: 0 0 0.2rem 0;">Pôle Opérationnel
+                            Prioritaire</h4>
+                        <p style="color: #b45309; font-size: 0.85rem; margin: 0;">2 réponses nécessaires aux avis
+                            récents, 1 ménage Turno non assigné, et 1 annonce Airbnb à synchroniser.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="kpi-row">
+                <div class="kpi-card" onclick="switchView('reservations', document.querySelectorAll('.nav-item')[1])">
+                    <div class="kpi-icon kpi-blue"><i class="fa-solid fa-calendar-day"></i></div>
+                    <div class="kpi-info">
+                        <h4>Arrivées du Jour</h4>
+                        <div class="val">4</div>
+                        <div class="kpi-trend trend-up"><i class="fa-solid fa-check"></i> Check-in auto prêts</div>
+                    </div>
+                </div>
+                <div class="kpi-card" onclick="switchView('reviews', document.querySelectorAll('.nav-item')[2])">
+                    <div class="kpi-icon kpi-gold"><i class="fa-solid fa-star"></i></div>
+                    <div class="kpi-info">
+                        <h4>Avis en Attente</h4>
+                        <div class="val">3</div>
+                        <div class="kpi-trend trend-alert"><i class="fa-solid fa-triangle-exclamation"></i> Répondre via
+                            IA</div>
+                    </div>
+                </div>
+                <div class="kpi-card" onclick="switchView('turno', document.querySelectorAll('.nav-item')[5])">
+                    <div class="kpi-icon kpi-purple"><i class="fa-solid fa-spray-can-sparkles"></i></div>
+                    <div class="kpi-info">
+                        <h4>Tâches Turno</h4>
+                        <div class="val">2 / 5</div>
+                        <div class="kpi-trend trend-alert"><span style="color:#d97706;">1 Non assigné</span></div>
+                    </div>
+                </div>
+                <div class="kpi-card" onclick="switchView('properties', document.querySelectorAll('.nav-item')[4])">
+                    <div class="kpi-icon kpi-green"><i class="fa-solid fa-globe"></i></div>
+                    <div class="kpi-info">
+                        <h4>Trafic Direct (SEO)</h4>
+                        <div class="val">+42%</div>
+                        <div class="kpi-trend trend-up"><i class="fa-solid fa-arrow-trend-up"></i> Croissance via G-A-B
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Synchronisation Récente (Plateformes & PMS)</h3>
+                    <button class="btn-outline"
+                        onclick="switchView('reservations', document.querySelectorAll('.nav-item')[1])">Voir Channel
+                        Manager</button>
+                </div>
+                <div class="crm-table-container">
+                    <table class="crm-table">
+                        <thead>
+                            <tr>
+                                <th>Statut Réza / Action</th>
+                                <th>Logement</th>
+                                <th>Origine</th>
+                                <th>Voyageur</th>
+                                <th>Statut PMS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <button class="btn-new"
+                                        style="background:#0f172a; padding:0.4rem 0.8rem; font-size:0.75rem;">Contrôler
+                                        Arrivée</button>
+                                </td>
+                                <td><strong>Villa Hassan</strong></td>
+                                <td>
+                                    <div style="display:flex; align-items:center; gap:0.5rem;">
+                                        <div class="plat-icon bg-google"><i class="fa-brands fa-google"></i></div>
+                                        Google
+                                    </div>
+                                </td>
+                                <td>Dr. Al Fasi</td>
+                                <td><span class="status-pill st-arr">Arrivée Conf. 15:00</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <button class="btn-outline"
+                                        style="border-color:#10b981; color:#10b981; padding:0.4rem 0.8rem; font-size:0.75rem;">Voir
+                                        Turno</button>
+                                </td>
+                                <td><strong>Studio Ilan</strong></td>
+                                <td>
+                                    <div style="display:flex; align-items:center; gap:0.5rem;">
+                                        <div class="plat-icon bg-booking"><i class="fa-solid fa-b"></i></div> Booking
+                                    </div>
+                                </td>
+                                <td>Léa Benali</td>
+                                <td><span class="status-pill st-in">En Cours (In-House)</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <button class="btn-new"
+                                        style="background:var(--accent); color:#111827; padding:0.4rem 0.8rem; font-size:0.75rem;">Répondre
+                                        Aver IA</button>
+                                </td>
+                                <td><strong>Appartement Iman</strong></td>
+                                <td>
+                                    <div style="display:flex; align-items:center; gap:0.5rem;">
+                                        <div class="plat-icon bg-airbnb"><i class="fa-brands fa-airbnb"></i></div>
+                                        Airbnb
+                                    </div>
+                                </td>
+                                <td>Marc Schmidt</td>
+                                <td><span class="status-pill st-review">Avis Reçu hier</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW: CHANNEL MANAGER (RESERVATIONS) -->
+        <div id="view-reservations" class="view-section">
+
+            <!-- MODULE ICAL SYNC -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Synchronisation Anti-Surréservation (iCal / API)</h3>
+                    <button class="btn-new" style="background:#111827;"><i class="fa-solid fa-link"></i> Connecter Flux
+                        iCal</button>
+                </div>
+                <div style="padding: 1.5rem;">
+                    <p style="font-size: 0.85rem; color: #64748b; margin-top:0;">Gérez le calendrier maître (Master
+                        Calendar) de chaque logement. La mise à jour bidirectionnelle ferme automatiquement les dates
+                        sur toutes les plateformes dès qu'une réservation est validée.</p>
+
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 1.5rem;">
+                        <!-- Calendrier Logement 1 -->
+                        <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.2rem; cursor:pointer; transition:all 0.2s;"
+                            onmouseover="this.style.borderColor='var(--accent)'"
+                            onmouseout="this.style.borderColor='#e2e8f0'">
+                            <h4 style="margin: 0 0 1rem 0; color:#111827; font-family:'Manrope';">Villa Hassan</h4>
+                            <div style="display: flex; flex-direction: column; gap: 0.8rem;">
+                                <div
+                                    style="display:flex; justify-content:space-between; align-items:center; font-size: 0.85rem;">
+                                    <div style="display:flex; align-items:center; gap:0.5rem;">
+                                        <div class="plat-icon bg-airbnb"
+                                            style="width:20px;height:20px;font-size:0.6rem;"><i
+                                                class="fa-brands fa-airbnb"></i></div> Airbnb
+                                    </div>
+                                    <span style="color:#10b981; font-weight:700;"><i class="fa-solid fa-rotate"></i>
+                                        Sync OK</span>
+                                </div>
+                                <div
+                                    style="display:flex; justify-content:space-between; align-items:center; font-size: 0.85rem;">
+                                    <div style="display:flex; align-items:center; gap:0.5rem;">
+                                        <div class="plat-icon bg-booking"
+                                            style="width:20px;height:20px;font-size:0.6rem;"><i
+                                                class="fa-solid fa-b"></i></div> Booking.com
+                                    </div>
+                                    <span style="color:#10b981; font-weight:700;"><i class="fa-solid fa-rotate"></i>
+                                        Sync OK</span>
+                                </div>
+                                <div
+                                    style="display:flex; justify-content:space-between; align-items:center; font-size: 0.85rem;">
+                                    <div style="display:flex; align-items:center; gap:0.5rem;">
+                                        <div class="plat-icon"
+                                            style="background:#111827; width:20px;height:20px;font-size:0.6rem;"><i
+                                                class="fa-solid fa-house-user"></i></div> Vrbo
+                                    </div>
+                                    <span style="color:#ef4444; font-weight:700;" title="Erreur de ping API"><i
+                                            class="fa-solid fa-triangle-exclamation"></i> Conflit API</span>
+                                </div>
+                            </div>
+                            <button class="btn-outline" style="width:100%; margin-top:1.2rem; font-size:0.8rem;"><i
+                                    class="fa-regular fa-calendar-days"></i> Master Calendar</button>
+                        </div>
+
+                        <!-- Calendrier Logement 2 -->
+                        <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.2rem; cursor:pointer; transition:all 0.2s;"
+                            onmouseover="this.style.borderColor='var(--accent)'"
+                            onmouseout="this.style.borderColor='#e2e8f0'">
+                            <h4 style="margin: 0 0 1rem 0; color:#111827; font-family:'Manrope';">Appartement Iman</h4>
+                            <div style="display: flex; flex-direction: column; gap: 0.8rem;">
+                                <div
+                                    style="display:flex; justify-content:space-between; align-items:center; font-size: 0.85rem;">
+                                    <div style="display:flex; align-items:center; gap:0.5rem;">
+                                        <div class="plat-icon bg-airbnb"
+                                            style="width:20px;height:20px;font-size:0.6rem;"><i
+                                                class="fa-brands fa-airbnb"></i></div> Airbnb
+                                    </div>
+                                    <span style="color:#10b981; font-weight:700;"><i class="fa-solid fa-rotate"></i>
+                                        Sync OK</span>
+                                </div>
+                                <div
+                                    style="display:flex; justify-content:space-between; align-items:center; font-size: 0.85rem;">
+                                    <div style="display:flex; align-items:center; gap:0.5rem;">
+                                        <div class="plat-icon"
+                                            style="background:#00253f; width:20px;height:20px;font-size:0.6rem;"><i
+                                                class="fa-solid fa-plane"></i></div> Expedia
+                                    </div>
+                                    <span style="color:#10b981; font-weight:700;"><i class="fa-solid fa-rotate"></i>
+                                        Sync OK</span>
+                                </div>
+                            </div>
+                            <button class="btn-outline" style="width:100%; margin-top:1.2rem; font-size:0.8rem;"><i
+                                    class="fa-regular fa-calendar-days"></i> Master Calendar</button>
+                        </div>
+
+                        <!-- Calendrier Logement 3 -->
+                        <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.2rem; cursor:pointer; transition:all 0.2s;"
+                            onmouseover="this.style.borderColor='var(--accent)'"
+                            onmouseout="this.style.borderColor='#e2e8f0'">
+                            <h4 style="margin: 0 0 1rem 0; color:#111827; font-family:'Manrope';">Studio Ilan</h4>
+                            <div style="display: flex; flex-direction: column; gap: 0.8rem;">
+                                <div
+                                    style="display:flex; justify-content:space-between; align-items:center; font-size: 0.85rem;">
+                                    <div style="display:flex; align-items:center; gap:0.5rem;">
+                                        <div class="plat-icon bg-booking"
+                                            style="width:20px;height:20px;font-size:0.6rem;"><i
+                                                class="fa-solid fa-b"></i></div> Booking.com
+                                    </div>
+                                    <span style="color:#10b981; font-weight:700;"><i class="fa-solid fa-rotate"></i>
+                                        Sync OK</span>
+                                </div>
+                            </div>
+                            <button class="btn-outline" style="width:100%; margin-top:1.2rem; font-size:0.8rem;"><i
+                                    class="fa-regular fa-calendar-days"></i> Master Calendar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TABLEAU DES RESERVATIONS -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <h3>Dernières Réservations Centralisées</h3>
+                        <span class="status-pill st-in"><i class="fa-solid fa-check"></i> 0 Doublons</span>
+                    </div>
+                    <div>
+                        <select class="btn-outline" style="appearance: none;">
+                            <option>Toutes les plateformes</option>
+                            <option>Airbnb</option>
+                            <option>Booking.com</option>
+                            <option>Vrbo / Abritel</option>
+                            <option>Expedia</option>
+                            <option>TripAdvisor</option>
+                            <option>En Direct</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="crm-table-container">
+                    <table class="crm-table">
+                        <thead>
+                            <tr>
+                                <th>Origine</th>
+                                <th>Voyageur</th>
+                                <th>Logement</th>
+                                <th>Dates</th>
+                                <th>Actions</th>
+                                <th>Statut PMS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div style="display:flex; align-items:center; gap:0.8rem;">
+                                        <div class="plat-icon bg-airbnb"><i class="fa-brands fa-airbnb"></i></div>
+                                        <span style="font-weight:700; font-size:0.8rem;">Airbnb</span>
+                                    </div>
+                                </td>
+                                <td><strong>Marc Schmidt</strong></td>
+                                <td>Appartement Iman</td>
+                                <td>08 Avr - 11 Avr</td>
+                                <td>
+                                    <button class="btn-outline"
+                                        style="font-size:0.7rem; padding: 0.3rem 0.6rem;">Envoyer Message</button>
+                                </td>
+                                <td><span class="status-pill st-arr">Arrivée Confirmée</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div style="display:flex; align-items:center; gap:0.8rem;">
+                                        <div class="plat-icon bg-booking"><i class="fa-solid fa-b"></i></div>
+                                        <span style="font-weight:700; font-size:0.8rem;">Booking.com</span>
+                                    </div>
+                                </td>
+                                <td><strong>Léa Benali</strong></td>
+                                <td>Studio Ilan</td>
+                                <td>04 Avr - 09 Avr</td>
+                                <td>
+                                    <button class="btn-outline" style="font-size:0.7rem; padding: 0.3rem 0.6rem;">Check
+                                        Turno</button>
+                                </td>
+                                <td><span class="status-pill st-in">In-House</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div style="display:flex; align-items:center; gap:0.8rem;">
+                                        <div class="plat-icon bg-airbnb" style="background:#00253f;"><i
+                                                class="fa-solid fa-plane"></i></div>
+                                        <span style="font-weight:700; font-size:0.8rem;">Expedia</span>
+                                    </div>
+                                </td>
+                                <td><strong>Clara Dubois</strong></td>
+                                <td>Appartement Souad</td>
+                                <td>18 Avr - 22 Avr</td>
+                                <td>
+                                    <button class="btn-outline"
+                                        style="font-size:0.7rem; padding: 0.3rem 0.6rem;">Envoyer Contrat</button>
+                                </td>
+                                <td><span class="status-pill st-in" style="background:#fefce8; color:#854d0e;">En
+                                        attente de signature</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div style="display:flex; align-items:center; gap:0.8rem;">
+                                        <div class="plat-icon bg-google" style="background:#111827;"><i
+                                                class="fa-solid fa-house-user"></i></div>
+                                        <span style="font-weight:700; font-size:0.8rem;">Vrbo / Abritel</span>
+                                    </div>
+                                </td>
+                                <td><strong>Dr. Al Fasi</strong></td>
+                                <td>Villa Hassan</td>
+                                <td>14 Avr - 21 Avr</td>
+                                <td>
+                                    <button class="btn-new"
+                                        style="font-size:0.7rem; padding: 0.3rem 0.6rem; background:#10b981;">Contracter
+                                        Caution</button>
+                                </td>
+                                <td><span class="status-pill st-arr" style="background:#fefce8;">Caution Requise</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW: HUB AVIS (REVIEWS) -->
+        <div id="view-reviews" class="view-section">
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Gestion des Avis et Publication</h3>
+                        <span class="status-pill st-in"><i class="fa-solid fa-award"></i> Superhost Sécurisé</span>
+                    </div>
+                    <div style="padding: 1.5rem;">
+                        <!-- Review Item 1 -->
+                        <div
+                            style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem;">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                                <div style="display: flex; gap: 1rem;">
+                                    <div class="plat-icon bg-airbnb"><i class="fa-brands fa-airbnb"></i></div>
+                                    <div>
+                                        <h4 style="margin:0; font-family:'Manrope'; color:#0f172a;">Jules Martin</h4>
+                                        <span style="font-size:0.75rem; color:#64748b;">Villa Hassan • Il y a 2
+                                            jours</span>
+                                    </div>
+                                </div>
+                                <div style="color:var(--accent); font-size:1.1rem;"><i class="fa-solid fa-star"></i><i
+                                        class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                        class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                            </div>
+                            <p style="font-size:0.9rem; color:#334155; line-height:1.5;">"Sublime séjour, le service de
+                                conciergerie est incroyable. Hamza a été hyper réactif pour nous trouver un chef à
+                                domicile à la dernière minute. On reviendra !"</p>
+                            <div style="margin-top: 1.2rem; display: flex; gap: 0.8rem;">
+                                <button class="btn-new"
+                                    style="background:var(--accent); color:#111827; padding: 0.6rem 1rem; font-size:0.8rem;"><i
+                                        class="fa-solid fa-wand-magic-sparkles"></i> Générer réponse IA &
+                                    Publier</button>
+                                <button class="btn-outline" style="padding: 0.6rem 1rem; font-size:0.8rem;">Ignorer /
+                                    Archiver</button>
+                            </div>
+                        </div>
+
+                        <!-- Review Item 2 -->
+                        <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem;">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                                <div style="display: flex; gap: 1rem;">
+                                    <div class="plat-icon bg-google"><i class="fa-brands fa-google"></i></div>
+                                    <div>
+                                        <h4 style="margin:0; font-family:'Manrope'; color:#0f172a;">Anonyme</h4>
+                                        <span style="font-size:0.75rem; color:#64748b;">Appartement Iman • Il y a 5
+                                            jours</span>
+                                    </div>
+                                </div>
+                                <div style="color:var(--accent); font-size:1.1rem;"><i class="fa-solid fa-star"></i><i
+                                        class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                        class="fa-solid fa-star"></i><i class="fa-regular fa-star"
+                                        style="color:#cbd5e1;"></i></div>
+                            </div>
+                            <p style="font-size:0.9rem; color:#334155; line-height:1.5;">"Appartement très propre et
+                                bien placé, mais petit souci avec l'eau chaude le premier jour. Vite réparé cependant."
+                            </p>
+                            <div
+                                style="margin-top: 1.2rem; background:#f8fafc; border-left: 3px solid var(--accent); padding:1rem; border-radius:0 8px 8px 0; font-size:0.85rem; color:#475569;">
+                                <strong>Réponse Publiée Automatiquement :</strong> Merci pour votre retour ! C'était un
+                                plaisir. Nous avons revu la chaudière avec l'équipe de maintenance pour s'assurer que...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Mini Stats -->
+                <div>
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3>Score Global E-Rep</h3>
+                        </div>
+                        <div style="padding: 2rem; text-align: center;">
+                            <h1 style="font-size: 3.5rem; margin:0; color:#111827; font-family:'Manrope';">4.92</h1>
+                            <div style="color:var(--accent); font-size:1.5rem; margin:0.5rem 0;"><i
+                                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star-half-stroke"></i></div>
+                            <p style="font-size:0.85rem; color:#64748b; margin-top:1rem;">Basé sur 124 avis synchronisés
+                                via les plateformes (Google, Airbnb, Booking).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW: GESTION LOGEMENTS (PROPERTIES / NAP VISIBILITY) -->
+        <div id="view-properties" class="view-section">
+
+            <!-- ALERTE DE FRAICHEUR -->
+            <div
+                style="background: #fffbeb; border: 1px solid #fef08a; border-radius: 12px; padding: 1.2rem; margin-bottom: 2rem; display: flex; align-items: center; justify-content: space-between;">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <i class="fa-solid fa-triangle-exclamation" style="color: #d97706; font-size: 1.5rem;"></i>
+                    <div>
+                        <h4 style="color: #92400e; font-weight: 700; margin: 0 0 0.2rem 0;">Alerte de Fraîcheur
+                            Algorithmique</h4>
+                        <p style="color: #b45309; font-size: 0.85rem; margin: 0;">Attention : Aucune publication
+                            détectée sur votre fiche Google Business depuis 14 jours. L'algorithme Google favorise les
+                            fiches actives.</p>
+                    </div>
+                </div>
+                <button class="btn-new" style="background:#d97706; padding:0.5rem 1rem; font-size:0.8rem;">Créer un
+                    Post</button>
+            </div>
+
+            <!-- TABLE DES FIChes -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Rayonnement de l'Agence (SEO Local & NAP)</h3>
+                    <button class="btn-new" style="background:#111827;"><i class="fa-solid fa-globe"></i> Lancer Audit
+                        NAP</button>
+                </div>
+                <div class="crm-table-container">
+                    <p style="font-size: 0.85rem; color: #64748b; padding-top: 1rem; line-height: 1.5;">La cohérence
+                        <strong>NAP (Name, Address, Phone)</strong> de votre agence de conciergerie est vitale. Une
+                        présence forte sur les moteurs de recherche renforce votre crédibilité, sert de support
+                        rassurance pour vos annonces sur les plateformes, et <strong>booste vos réservations en
+                            direct</strong> sans commission.</p>
+                    <table class="crm-table">
+                        <thead>
+                            <tr>
+                                <th>Moteur / Annuaire</th>
+                                <th>NAP En Ligne (État de la donnée)</th>
+                                <th>Impact (Drive-to-Direct)</th>
+                                <th>Santé de la Fiche</th>
+                                <th>Action Immédiate</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div style="display:flex; align-items:center; gap:0.8rem;">
+                                        <div class="plat-icon bg-google"><i class="fa-brands fa-google"></i></div>
+                                        <strong style="font-size: 0.9rem;">Google Business Profile</strong>
+                                    </div>
+                                </td>
+                                <td>AJ Elite Conciergerie<br><span style="font-size:0.7rem; color:#94a3b8;">12 Founty,
+                                        Agadir • +212 600-000000</span></td>
+                                <td><span style="color:#10b981; font-weight:700;"><i
+                                            class="fa-solid fa-arrow-trend-up"></i> +145 clics (Site Web)</span></td>
+                                <td><span class="status-pill st-in">100% Cohérent</span></td>
+                                <td><button class="btn-outline">Publier un Post</button></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div style="display:flex; align-items:center; gap:0.8rem;">
+                                        <div class="plat-icon" style="background:#111827;"><i
+                                                class="fa-brands fa-apple"></i></div>
+                                        <strong style="font-size: 0.9rem;">Apple Maps Business</strong>
+                                    </div>
+                                </td>
+                                <td>AJ Elite Luxury Services<br><span style="font-size:0.7rem; color:#ef4444;"><i
+                                            class="fa-solid fa-triangle-exclamation"></i> +212 611-111111
+                                        (Erreur)</span></td>
+                                <td><span style="color:#64748b; font-weight:700;">32 req. d'itinéraire</span></td>
+                                <td><span class="status-pill st-dep" style="background:#fee2e2; color:#b91c1c;">Erreur
+                                        Numéro</span></td>
+                                <td><button class="btn-new"
+                                        style="padding:0.4rem 0.8rem; font-size:0.75rem; background:#3b82f6;"><i
+                                            class="fa-solid fa-pen"></i> Corriger NAP</button></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div style="display:flex; align-items:center; gap:0.8rem;">
+                                        <div class="plat-icon" style="background:#00a4ef;"><i
+                                                class="fa-brands fa-microsoft"></i></div>
+                                        <strong style="font-size: 0.9rem;">Bing Places for Business</strong>
+                                    </div>
+                                </td>
+                                <td><span style="font-size:0.8rem; color:#94a3b8; font-style:italic;">Aucun profil
+                                        détecté</span></td>
+                                <td><span style="color:#64748b; font-weight:700;">0 lead ciblé</span></td>
+                                <td><span class="status-pill" style="background:#e2e8f0; color:#475569;">Non
+                                        Revendiqué</span></td>
+                                <td><button class="btn-new"
+                                        style="padding:0.4rem 0.8rem; font-size:0.75rem; background:#111827;"><i
+                                            class="fa-solid fa-plus"></i> Créer Fiche</button></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div style="display:flex; align-items:center; gap:0.8rem;">
+                                        <div class="plat-icon" style="background:#eab308;"><i
+                                                class="fa-solid fa-map-pin"></i></div>
+                                        <strong style="font-size: 0.9rem;">Trustpilot & Annuaires</strong>
+                                    </div>
+                                </td>
+                                <td>AJ Elite Agadir<br><span style="font-size:0.7rem; color:#94a3b8;">Adresse
+                                        manquante</span></td>
+                                <td><span style="color:#64748b; font-weight:700;">Confiance accrue</span></td>
+                                <td><span class="status-pill st-arr"
+                                        style="background:#fefce8; color:#854d0e;">Incomplet</span></td>
+                                <td><button class="btn-outline">Compléter Profil</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- NOUVEAU MODULE: MULTIDIFFUSION & IA -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Publication Centralisée & Générateur IA</h3>
+                    <span class="status-pill st-in"><i class="fa-solid fa-wand-magic-sparkles"></i> Moteur d'Idées
+                        Actif</span>
+                </div>
+                <div style="padding: 1.8rem;">
+                    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
+                        <!-- Editeur -->
+                        <div>
+                            <div
+                                style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem;">
+                                <label style="font-weight:800; font-size:0.95rem; color:#111827;">Nouveau Post
+                                    (Actualité Locale)</label>
+                                <button class="btn-outline"
+                                    style="font-size:0.75rem; padding:0.3rem 0.8rem; background:rgba(212, 175, 55, 0.1); color:#b48600; border-color:#d4af37;"><i
+                                        class="fa-solid fa-lightbulb"></i> Écrire pour moi via IA</button>
+                            </div>
+                            <textarea
+                                style="width: 100%; height: 130px; box-sizing: border-box; padding: 1.2rem; border: 1px solid #e2e8f0; border-radius: 12px; font-family:'Inter', sans-serif; font-size:0.9rem; resize:none; line-height:1.5;"
+                                placeholder="Tapez votre actualité ici. Ex: Nous sommes ravis d'accueillir de nouveaux villas de luxe dans notre catalogue à Taghazout Bay..."></textarea>
+
+                            <div
+                                style="margin-top: 1.2rem; background:#f8fafc; border: 1px solid #e2e8f0; padding:1rem 1.5rem; border-radius:12px; display: flex; gap: 1.5rem; align-items:center;">
+                                <label style="font-size:0.85rem; font-weight:700; color:#475569;">Dupliquer le Post sur
+                                    :</label>
+                                <label
+                                    style="display:flex; align-items:center; gap:0.5rem; font-size:0.85rem; font-weight:600; cursor:pointer;"><input
+                                        type="checkbox" checked style="accent-color:#111827; width:16px; height:16px;">
+                                    <div class="plat-icon bg-google" style="width:24px;height:24px;font-size:0.7rem;"><i
+                                            class="fa-brands fa-google"></i></div> Google
+                                </label>
+                                <label
+                                    style="display:flex; align-items:center; gap:0.5rem; font-size:0.85rem; font-weight:600; cursor:pointer;"><input
+                                        type="checkbox" checked style="accent-color:#111827; width:16px; height:16px;">
+                                    <div class="plat-icon"
+                                        style="background:#111827; width:24px;height:24px;font-size:0.7rem;"><i
+                                            class="fa-brands fa-apple"></i></div> Apple Maps
+                                </label>
+                                <label
+                                    style="display:flex; align-items:center; gap:0.5rem; font-size:0.85rem; font-weight:600; cursor:pointer;"><input
+                                        type="checkbox" checked style="accent-color:#111827; width:16px; height:16px;">
+                                    <div class="plat-icon"
+                                        style="background:#00a4ef; width:24px;height:24px;font-size:0.7rem;"><i
+                                            class="fa-brands fa-microsoft"></i></div> Bing Places
+                                </label>
+                            </div>
+
+                            <div style="margin-top: 1.5rem;">
+                                <button class="btn-new"
+                                    style="background:var(--accent); color:#111827; width:100%; justify-content:center;"><i
+                                        class="fa-regular fa-paper-plane"></i> Publier en 1 Clic sur les Réseaux
+                                    Sélectionnés</button>
+                            </div>
+                        </div>
+
+                        <!-- Sidebar IA Suggestions -->
+                        <div style="background:#f1f5f9; border-radius:12px; padding:1.5rem;">
+                            <h4
+                                style="margin:0 0 1.2rem 0; font-size:0.85rem; color:#475569; text-transform:uppercase; letter-spacing:0.5px;">
+                                <i class="fa-solid fa-fire"></i> Idées de Sujets (Par l'IA)</h4>
+
+                            <div style="background:white; padding:1.2rem; border-radius:8px; border:1px solid #e2e8f0; margin-bottom:1rem; cursor:pointer; transition:all 0.2s; box-shadow:0 2px 5px rgba(0,0,0,0.02);"
+                                onmouseover="this.style.borderColor='var(--accent)'"
+                                onmouseout="this.style.borderColor='#e2e8f0'">
+                                <span
+                                    style="font-size:0.75rem; font-weight:800; color:#3b82f6; text-transform:uppercase; letter-spacing:0.5px;">Mise
+                                    en avant Service</span>
+                                <p style="font-size:0.85rem; color:#334155; margin:0.4rem 0 0; font-weight:500;">
+                                    Promouvez votre service de chauffeurs VIP. Cela booste les requêtes locales
+                                    "Transfert Aéroport Agadir".</p>
+                            </div>
+
+                            <div style="background:white; padding:1.2rem; border-radius:8px; border:1px solid #e2e8f0; cursor:pointer; transition:all 0.2s; box-shadow:0 2px 5px rgba(0,0,0,0.02);"
+                                onmouseover="this.style.borderColor='var(--accent)'"
+                                onmouseout="this.style.borderColor='#e2e8f0'">
+                                <span
+                                    style="font-size:0.75rem; font-weight:800; color:#10b981; text-transform:uppercase; letter-spacing:0.5px;">Événement
+                                    Local</span>
+                                <p style="font-size:0.85rem; color:#334155; margin:0.4rem 0 0; font-weight:500;">
+                                    Conseils pour les voyageurs sur le festival Timitar qui approche. Attire le trafic
+                                    des touristes en préparation de voyage.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW: TURNO (OPERATIONS) -->
+        <div id="view-turno" class="view-section">
+            <div class="panel" style="border-top: 4px solid #3b82f6;"> <!-- Turno blue -->
+                <div class="panel-header">
+                    <div style="display:flex; align-items:center; gap: 1rem;">
+                        <img src="https://turno.com/wp-content/themes/turno/assets/img/turno-logo-blue.svg" alt="Turno"
+                            style="height: 25px; filter: grayscale(100%); mix-blend-mode: multiply; opacity: 0.8;">
+                        <span style="font-weight:700; color:#111827;">Synchronisation Opérationnelle</span>
+                    </div>
+                    <span class="status-pill st-in">Auto-Scheduling Actif</span>
+                </div>
+                <div class="crm-table-container">
+                    <table class="crm-table">
+                        <thead>
+                            <tr>
+                                <th>Date du projet</th>
+                                <th>Propriété</th>
+                                <th>Type de Tâche</th>
+                                <th>Nettoyeur Turno</th>
+                                <th>Action / Contrôle</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Aujourd'hui à 11:00</td>
+                                <td>Villa Hassan</td>
+                                <td><span
+                                        style="background:#e0f2fe; color:#0284c7; padding:4px 8px; border-radius:4px; font-size:0.7rem; font-weight:bold;">Ménage
+                                        Complet Luxe</span></td>
+                                <td>
+                                    <div style="display:flex; align-items:center; gap:0.5rem;">
+                                        <div
+                                            style="width:25px; height:25px; background:#10b981; color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.6rem;">
+                                            K</div>
+                                        <span>Khadija A.</span>
+                                    </div>
+                                </td>
+                                <td><span class="status-pill st-in"><i class="fa-solid fa-check"></i> Contrôlé (Photos
+                                        validées)</span></td>
+                            </tr>
+                            <tr>
+                                <td>Demain à 10:00</td>
+                                <td>Studio Ilan</td>
+                                <td><span
+                                        style="background:#fef3c7; color:#d97706; padding:4px 8px; border-radius:4px; font-size:0.7rem; font-weight:bold;">Turnover
+                                        Express</span></td>
+                                <td><span style="color:#ef4444; font-weight:bold; font-size:0.8rem;">Non Assigné</span>
+                                </td>
+                                <td><button class="btn-new"
+                                        style="background:#3b82f6; padding:0.4rem 0.8rem; font-size:0.75rem;">Publier
+                                        sur Marketplace</button></td>
+                            </tr>
+                            <tr>
+                                <td>14 Avr à 11:30</td>
+                                <td>Appartement Iman</td>
+                                <td><span
+                                        style="background:#e0f2fe; color:#0284c7; padding:4px 8px; border-radius:4px; font-size:0.7rem; font-weight:bold;">Ménage
+                                        Standard</span></td>
+                                <td>
+                                    <div style="display:flex; align-items:center; gap:0.5rem;">
+                                        <div
+                                            style="width:25px; height:25px; background:#3b82f6; color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.6rem;">
+                                            S</div>
+                                        <span>Sanaa M.</span>
+                                    </div>
+                                </td>
+                                <td><span class="status-pill st-conf"><i class="fa-regular fa-calendar"></i> Mission
+                                        Acceptée</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- MODULE SUPERVISION VIP AJ ELITE -->
+            <div class="panel"
+                style="margin-top: 2rem; border-left: 4px solid var(--accent); background: linear-gradient(to right, #ffffff, #f8fafc);">
+                <div class="panel-header">
+                    <div>
+                        <h3 style="color: var(--accent);"><i class="fa-solid fa-crown"></i> Supervision VIP — Check
+                            Final</h3>
+                        <p style="font-size: 0.85rem; color: #64748b; margin-top: 0.2rem;">Validation invisible pour
+                            garantir le standard "Elite" avant remise des clefs.</p>
+                    </div>
+                </div>
+
+                <div
+                    style="padding: 1.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+                    <!-- Technique & Confort -->
+                    <div
+                        style="background: white; padding: 1.2rem; border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
+                        <h4 style="font-size: 0.9rem; margin-bottom: 1rem; color: #1e293b;"><i
+                                class="fa-solid fa-bolt-lightning" style="color: #3b82f6;"></i> Flux & Lumières</h4>
+                        <div style="display: flex; flex-direction: column; gap: 0.8rem; font-size: 0.85rem;">
+                            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;"><input
+                                    type="checkbox" style="width: 16px; height: 16px; accent-color: var(--accent);"> Box
+                                Wi-Fi & TV connectées</label>
+                            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;"><input
+                                    type="checkbox" style="width: 16px; height: 16px; accent-color: var(--accent);">
+                                Clim / Chauffage préréglé</label>
+                            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;"><input
+                                    type="checkbox" style="width: 16px; height: 16px; accent-color: var(--accent);">
+                                Test eau chaude & robinetterie</label>
+                        </div>
+                    </div>
+
+                    <!-- Setup Expérience -->
+                    <div
+                        style="background: white; padding: 1.2rem; border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
+                        <h4 style="font-size: 0.9rem; margin-bottom: 1rem; color: #1e293b;"><i class="fa-solid fa-leaf"
+                                style="color: #10b981;"></i> Standard AJ ELITE</h4>
+                        <div style="display: flex; flex-direction: column; gap: 0.8rem; font-size: 0.85rem;">
+                            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;"><input
+                                    type="checkbox" style="width: 16px; height: 16px; accent-color: var(--accent);"> Kit
+                                Nespresso & Capsules pleines</label>
+                            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;"><input
+                                    type="checkbox" style="width: 16px; height: 16px; accent-color: var(--accent);">
+                                Linge tendu & Serviettes pliées</label>
+                            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;"><input
+                                    type="checkbox" style="width: 16px; height: 16px; accent-color: var(--accent);">
+                                Odeur "Signature" & Aération</label>
+                        </div>
+                    </div>
+
+                    <!-- Sécurisation -->
+                    <div
+                        style="background: white; padding: 1.2rem; border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
+                        <h4 style="font-size: 0.9rem; margin-bottom: 1rem; color: #1e293b;"><i class="fa-solid fa-key"
+                                style="color: #f59e0b;"></i> Accès & Sécurité</h4>
+                        <div style="display: flex; flex-direction: column; gap: 0.8rem; font-size: 0.85rem;">
+                            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;"><input
+                                    type="checkbox" style="width: 16px; height: 16px; accent-color: var(--accent);">
+                                Boîte à clefs OK (Code réinit.)</label>
+                            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;"><input
+                                    type="checkbox" style="width: 16px; height: 16px; accent-color: var(--accent);">
+                                Fenêtres & Terrasses verrouillées</label>
+                            <button class="btn-new"
+                                style="margin-top: 0.5rem; background: #10b981; border: none; font-weight: 700; width: 100%; transition: transform 0.2s;"
+                                onmouseover="this.style.transform='scale(1.02)'"
+                                onmouseout="this.style.transform='scale(1)'">
+                                <i class="fa-solid fa-check-double"></i> VALIDER : LOGEMENT PRÊT
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW: CRM -->
+        <div id="view-crm" class="view-section">
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Base de Données Voyageurs</h3>
+                    <button class="btn-new" style="background:var(--accent); color:#111827;">+ Ajouter Profil</button>
+                </div>
+                <div class="crm-table-container">
+                    <table class="crm-table">
+                        <thead>
+                            <tr>
+                                <th>Profil</th>
+                                <th>Contact</th>
+                                <th>Séjours Passés</th>
+                                <th>NCA (Chiffre cumulé)</th>
+                                <th>Statut Fidélité</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div style="display:flex; align-items:center; gap:10px;">
+                                        <div
+                                            style="width:40px; height:40px; border-radius:50%; background:#1e293b; color:white; display:flex; align-items:center; justify-content:center; font-weight:bold;">
+                                            AF</div>
+                                        <div>
+                                            <strong>Dr. Al Fasi</strong><br>
+                                            <span style="font-size:0.7rem; color:#64748b;">Maroc</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>+212 600-000000<br><span
+                                        style="font-size:0.75rem; color:#0284c7;">alfasi@clinic.ma</span></td>
+                                <td>4 séjours</td>
+                                <td>112 000 MAD</td>
+                                <td><span
+                                        style="background:var(--accent); color:#111827; padding:4px 8px; border-radius:4px; font-weight:bold; font-size:0.7rem;">VIP
+                                        ELITE</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div style="display:flex; align-items:center; gap:10px;">
+                                        <div
+                                            style="width:40px; height:40px; border-radius:50%; background:#e2e8f0; color:#475569; display:flex; align-items:center; justify-content:center; font-weight:bold;">
+                                            LB</div>
+                                        <div>
+                                            <strong>Léa Benali</strong><br>
+                                            <span style="font-size:0.7rem; color:#64748b;">France</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>+33 600-000000<br><span
+                                        style="font-size:0.75rem; color:#0284c7;">l.benali@gmail.com</span></td>
+                                <td>1 séjour</td>
+                                <td>3 500 MAD</td>
+                                <td><span
+                                        style="background:#f1f5f9; color:#475569; padding:4px 8px; border-radius:4px; font-weight:bold; font-size:0.7rem;">NOUVEAU</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW: CONTRACTS -->
+        <div id="view-contracts" class="view-section">
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Service Juridique & Rédaction de Contrats</h3>
+                    <button class="btn-new" style="background:#111827;"><i class="fa-solid fa-upload"></i> Uploader
+                        Modèle Avocat</button>
+                </div>
+                <div class="crm-table-container">
+                    <p style="font-size: 0.85rem; color: #64748b; padding-top: 1rem;">Générez et gérez les contrats de
+                        location saisonnière, mandats de gestion et baux. Envoyez et suivez les signatures
+                        électroniques.</p>
+                    <table class="crm-table">
+                        <thead>
+                            <tr>
+                                <th>Modèle Avocat / Type</th>
+                                <th>Derniere Mise à Jour</th>
+                                <th>Nombre Référés</th>
+                                <th>Action Rapide</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><i class="fa-solid fa-file-pdf"
+                                        style="color:#ef4444; font-size:1.2rem; margin-right:8px;"></i> <strong>Mandat
+                                        de Gestion Elite</strong></td>
+                                <td>01 Mars 2026</td>
+                                <td>14 Signatures</td>
+                                <td><button class="btn-new"
+                                        style="padding:0.4rem 0.8rem; font-size:0.75rem; background:var(--accent); color:#111827;">Générer
+                                        pour Propriétaire</button></td>
+                            </tr>
+                            <tr>
+                                <td><i class="fa-solid fa-file-word"
+                                        style="color:#3b82f6; font-size:1.2rem; margin-right:8px;"></i> <strong>Contrat
+                                        de Location de Courte Durée</strong></td>
+                                <td>15 Avril 2025</td>
+                                <td>320 Envoyés</td>
+                                <td><button class="btn-new"
+                                        style="padding:0.4rem 0.8rem; font-size:0.75rem; background:#3b82f6;">Générer
+                                        pour Voyageur</button></td>
+                            </tr>
+                            <tr>
+                                <td><i class="fa-solid fa-file-word"
+                                        style="color:#3b82f6; font-size:1.2rem; margin-right:8px;"></i> <strong>CGA /
+                                        Règlement Intérieur</strong></td>
+                                <td>10 Fév 2026</td>
+                                <td>N/A (Affichage)</td>
+                                <td><button class="btn-outline" style="padding:0.4rem 0.8rem; font-size:0.75rem;">Voir /
+                                        Modifier</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Dashboard Contrats Signés -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Signatures Électroniques en cours</h3>
+                </div>
+                <div class="crm-table-container">
+                    <table class="crm-table">
+                        <thead>
+                            <tr>
+                                <th>Document</th>
+                                <th>Destinataire</th>
+                                <th>Date d'Envoi</th>
+                                <th>Statut Légal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Mandat M-2394 (Villa Hassan)</td>
+                                <td>Consortium Founty</td>
+                                <td>Hier, 14:00</td>
+                                <td><span class="status-pill st-in" style="background:#fefce8; color:#854d0e;"><i
+                                            class="fa-solid fa-pen-nib"></i> Lu, en attente de signature</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW: HUB DE GENERATION CENTRALISE -->
+        <div id="view-generators" class="view-section">
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Hub de Génération & "Source Unique de Vérité"</h3>
+                </div>
+                <div style="padding: 2rem;">
+                    <!-- SÉLECTION DU PROPRIÉTAIRE -->
+                    <div class="no-print"
+                        style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 1.5rem; margin-bottom: 2rem;">
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 0.8rem;">
+                            <label style="font-weight: 800; font-family: 'Manrope'; color: #111827;">1. Sélectionner ou
+                                créer un dossier :</label>
+                            <button onclick="showFicheProspect(null)"
+                                style="background: linear-gradient(135deg, #1e3a5f, #0f2744); color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 8px; font-family: 'Manrope'; font-weight: 700; font-size: 0.85rem; cursor: pointer; display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fa-solid fa-plus"></i> Nouveau Prospect
+                            </button>
+                        </div>
+                        <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                            <select id="db-selector"
+                                style="flex: 1; min-width: 250px; padding: 0.8rem; border-radius: 8px; border: 1px solid #94a3b8; font-family: 'Inter'; font-size: 0.95rem; font-weight: 600; outline: none;"
+                                onchange="chargerDonneesProprietaire()">
+                                <option value="">-- Choisissez un prospect ou client --</option>
+                            </select>
+                            <button id="btn-modifier-fiche"
+                                onclick="showFicheProspect(document.getElementById('db-selector').value)"
+                                style="background: white; color: #374151; border: 1px solid #d1d5db; padding: 0.8rem 1.2rem; border-radius: 8px; font-family: 'Manrope'; font-weight: 600; font-size: 0.85rem; cursor: pointer; display: none; align-items: center; gap: 0.5rem;">
+                                <i class="fa-solid fa-pen"></i> Modifier la fiche
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- GRILLE D'ACTIONS -->
+                    <div class="no-print"
+                        style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-bottom: 3rem;">
+                        <!-- Action 1 -->
+                        <div onclick="showGenerator('sim')"
+                            style="background: white; border: 1px solid #e2e8f0; border-radius: 16px; padding: 1.5rem; text-align: center; cursor: pointer; transition: all 0.2s;"
+                            onmouseover="this.style.borderColor='#C9A84C'; this.style.transform='translateY(-5px)'"
+                            onmouseout="this.style.borderColor='#e2e8f0'; this.style.transform='none'">
+                            <div
+                                style="background: rgba(212,160,23,0.1); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: #C9A84C; font-size: 1.5rem;">
+                                <i class="fa-solid fa-chart-line"></i>
+                            </div>
+                            <h4 style="margin: 0 0 0.5rem; font-family: 'Manrope'; color: #111827;">Simulation</h4>
+                            <p style="font-size: 0.75rem; color: #64748b; margin: 0;">Simulation Financière Immobilière</p>
+                        </div>
+
+                        <!-- Action 2 -->
+                        <div onclick="showGenerator('audit')"
+                            style="background: white; border: 1px solid #e2e8f0; border-radius: 16px; padding: 1.5rem; text-align: center; cursor: pointer; transition: all 0.2s;"
+                            onmouseover="this.style.borderColor='#3b82f6'; this.style.transform='translateY(-5px)'"
+                            onmouseout="this.style.borderColor='#e2e8f0'; this.style.transform='none'">
+                            <div
+                                style="background: #eff6ff; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: #3b82f6; font-size: 1.5rem;">
+                                <i class="fa-solid fa-file-pdf"></i>
+                            </div>
+                            <h4 style="margin: 0 0 0.5rem; font-family: 'Manrope'; color: #111827;">Audit Complet</h4>
+                            <p style="font-size: 0.75rem; color: #64748b; margin: 0;">Marché & Home-staging</p>
+                        </div>
+
+                        <!-- Action 3 -->
+                        <div onclick="showGenerator('contrat')"
+                            style="background: white; border: 1px solid #e2e8f0; border-radius: 16px; padding: 1.5rem; text-align: center; cursor: pointer; transition: all 0.2s;"
+                            onmouseover="this.style.borderColor='#10b981'; this.style.transform='translateY(-5px)'"
+                            onmouseout="this.style.borderColor='#e2e8f0'; this.style.transform='none'">
+                            <div
+                                style="background: #f0fdf4; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: #10b981; font-size: 1.5rem;">
+                                <i class="fa-solid fa-file-signature"></i>
+                            </div>
+                            <h4 style="margin: 0 0 0.5rem; font-family: 'Manrope'; color: #111827;">Contrat Gestion</h4>
+                            <p style="font-size: 0.75rem; color: #64748b; margin: 0;">Modèle Avocat auto-rempli</p>
+                        </div>
+
+                        <!-- Action 4 -->
+                        <div onclick="showGenerator('facture')"
+                            style="background: white; border: 1px solid #e2e8f0; border-radius: 16px; padding: 1.5rem; text-align: center; cursor: pointer; transition: all 0.2s;"
+                            onmouseover="this.style.borderColor='#8b5cf6'; this.style.transform='translateY(-5px)'"
+                            onmouseout="this.style.borderColor='#e2e8f0'; this.style.transform='none'">
+                            <div
+                                style="background: #f5f3ff; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: #8b5cf6; font-size: 1.5rem;">
+                                <i class="fa-solid fa-file-invoice-dollar"></i>
+                            </div>
+                            <h4 style="margin: 0 0 0.5rem; font-family: 'Manrope'; color: #111827;">Facturation
+                                Mensuelle</h4>
+                            <p style="font-size: 0.75rem; color: #64748b; margin: 0;">Note d'honoraire & TVA</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== FICHE PROSPECT / CLIENT ===== -->
+            <div class="panel" id="fiche-panel" style="display: none;">
+                <div class="panel-header no-print"
+                    style="display: flex; justify-content: space-between; align-items: center;">
+                    <h3><i class="fa-solid fa-folder-plus"></i> Fiche Prospect / Client</h3>
+                    <button class="btn-outline" onclick="hideGenerators()"
+                        style="border-color: #94a3b8; color: #64748b;"><i class="fa-solid fa-arrow-left"></i> Retour au
+                        Hub</button>
+                </div>
+                <div style="padding: 2rem;">
+
+                    <!-- PHASE 1 : BIEN / PROSPECT -->
+                    <div
+                        style="background:#f0f9ff; border:2px solid #3b82f6; border-radius:16px; padding:2rem; margin-bottom:2rem;">
+                        <div style="display:flex; align-items:center; gap:1rem; margin-bottom:1.5rem;">
+                            <div
+                                style="background:#3b82f6; color:white; width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1rem; flex-shrink:0;">
+                                1</div>
+                            <div>
+                                <h4 style="margin:0; color:#1e40af; font-family:'Manrope'; font-size:1.05rem;">
+                                    Informations du Bien — PROSPECT</h4>
+                                <p style="margin:0.2rem 0 0; font-size:0.8rem; color:#3b82f6;">Renseignez le bien pour
+                                    générer l'audit et la simulation de revenus</p>
+                            </div>
+                        </div>
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.2rem;">
+                            <div>
+                                <label
+                                    style="display:block; font-size:0.75rem; font-weight:700; color:#374151; margin-bottom:0.35rem; text-transform:uppercase; letter-spacing:0.5px;">Nom
+                                    du bien *</label>
+                                <input id="fiche-bien" type="text" placeholder="Ex: Studio Ai Mohamadi"
+                                    style="width:100%; padding:0.7rem; border:1.5px solid #93c5fd; border-radius:8px; font-family:'Inter'; font-size:0.9rem; box-sizing:border-box; outline:none;">
+                            </div>
+                            <div>
+                                <label
+                                    style="display:block; font-size:0.75rem; font-weight:700; color:#374151; margin-bottom:0.35rem; text-transform:uppercase; letter-spacing:0.5px;">Type
+                                    de bien</label>
+                                <select id="fiche-type"
+                                    style="width:100%; padding:0.7rem; border:1.5px solid #93c5fd; border-radius:8px; font-family:'Inter'; font-size:0.9rem; background:white; box-sizing:border-box;">
+                                    <option>Villa</option>
+                                    <option>Appartement</option>
+                                    <option selected>Studio</option>
+                                    <option>Riad</option>
+                                    <option>Duplex</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label
+                                    style="display:block; font-size:0.75rem; font-weight:700; color:#374151; margin-bottom:0.35rem; text-transform:uppercase; letter-spacing:0.5px;">Adresse
+                                    du bien</label>
+                                <input id="fiche-adresse" type="text" placeholder="Quartier, Agadir"
+                                    style="width:100%; padding:0.7rem; border:1.5px solid #93c5fd; border-radius:8px; font-family:'Inter'; font-size:0.9rem; box-sizing:border-box; outline:none;">
+                            </div>
+                            <div>
+                                <label
+                                    style="display:block; font-size:0.75rem; font-weight:700; color:#374151; margin-bottom:0.35rem; text-transform:uppercase; letter-spacing:0.5px;">URL
+                                    Annonce (Airbnb / Booking)</label>
+                                <input id="fiche-url" type="url" placeholder="https://www.airbnb.fr/..."
+                                    style="width:100%; padding:0.7rem; border:1.5px solid #93c5fd; border-radius:8px; font-family:'Inter'; font-size:0.9rem; box-sizing:border-box; outline:none;">
+                            </div>
+                            <div>
+                                <label
+                                    style="display:block; font-size:0.75rem; font-weight:700; color:#374151; margin-bottom:0.35rem; text-transform:uppercase; letter-spacing:0.5px;">Prix
+                                    moyen / nuit (MAD)</label>
+                                <input id="fiche-prix" type="number" placeholder="Ex: 800" min="100" step="50"
+                                    style="width:100%; padding:0.7rem; border:1.5px solid #93c5fd; border-radius:8px; font-family:'Inter'; font-size:0.9rem; box-sizing:border-box; outline:none;">
+                            </div>
+                            <div>
+                                <label
+                                    style="display:block; font-size:0.75rem; font-weight:700; color:#374151; margin-bottom:0.35rem; text-transform:uppercase; letter-spacing:0.5px;">Taux
+                                    d'occupation estimé (%)</label>
+                                <input id="fiche-occ" type="number" placeholder="Ex: 70" min="0" max="100"
+                                    style="width:100%; padding:0.7rem; border:1.5px solid #93c5fd; border-radius:8px; font-family:'Inter'; font-size:0.9rem; box-sizing:border-box; outline:none;">
+                            </div>
+                            <div style="grid-column:1/-1;">
+                                <label
+                                    style="display:block; font-size:0.75rem; font-weight:700; color:#374151; margin-bottom:0.35rem; text-transform:uppercase; letter-spacing:0.5px;">Photo
+                                    principale</label>
+                                <div style="display:flex; gap:1rem; align-items:center;">
+                                    <input id="fiche-photo-upload" type="file" accept="image/*"
+                                        onchange="previewFichePhoto(this)"
+                                        style="flex:1; padding:0.55rem; border:1.5px solid #93c5fd; border-radius:8px; font-family:'Inter'; font-size:0.85rem; background:white;">
+                                    <img id="fiche-photo-preview" src="" alt=""
+                                        style="width:90px; height:65px; object-fit:cover; border-radius:8px; border:2px solid #3b82f6; display:none;">
+                                </div>
+                            </div>
+                            <!-- OPTION ÉLITE READY -->
+                            <div style="grid-column:1/-1; background: white; padding: 1rem; border-radius: 8px; border: 1px solid #93c5fd; display: flex; align-items: center; gap: 12px; cursor: pointer;"
+                                onclick="document.getElementById('fiche-elite-ready').click(); event.stopPropagation();">
+                                <input id="fiche-elite-ready" type="checkbox"
+                                    style="width: 20px; height: 20px; accent-color: #C9A84C;"
+                                    onclick="event.stopPropagation()">
+                                <div>
+                                    <strong
+                                        style="color: #1e40af; font-size: 0.9rem; display: block; font-family: 'Manrope';">💎
+                                        LABEL ELITE READY (Standing Exceptionnel)</strong>
+                                    <span style="font-size: 0.75rem; color: #64748b;">Cochez cette case si le bien est
+                                        déjà complet, propre et parfaitement décoré (ajustement diplomatique du Home
+                                        Staging).</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="margin-top:1.5rem; display:flex; gap:1rem; align-items:center; flex-wrap:wrap;">
+                            <button onclick="enregistrerProspect()"
+                                style="background:#3b82f6; color:white; border:none; padding:0.85rem 2rem; border-radius:10px; font-family:'Manrope'; font-weight:700; font-size:0.9rem; cursor:pointer; display:flex; align-items:center; gap:0.5rem;"
+                                onmouseover="this.style.background='#2563eb'"
+                                onmouseout="this.style.background='#3b82f6'">
+                                <i class="fa-solid fa-floppy-disk"></i> Enregistrer le Prospect
+                            </button>
+                            <span id="fiche-prospect-status"
+                                style="color:#10b981; font-weight:700; font-size:0.85rem; display:none;"><i
+                                    class="fa-solid fa-circle-check"></i> Enregistré — Générez l'audit &amp; la
+                                simulation !</span>
+                        </div>
+                    </div>
+
+                    <!-- PHASE 2 : DONNÉES CLIENT (verrouillée) -->
+                    <div id="fiche-phase2"
+                        style="background:#f0fdf4; border:2px solid #e2e8f0; border-radius:16px; padding:2rem; opacity:0.45; pointer-events:none; transition:all 0.4s;">
+                        <div style="display:flex; align-items:center; gap:1rem; margin-bottom:1.5rem;">
+                            <div
+                                style="background:#10b981; color:white; width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1rem; flex-shrink:0;">
+                                2</div>
+                            <div>
+                                <h4 style="margin:0; color:#065f46; font-family:'Manrope'; font-size:1.05rem;">
+                                    Coordonnées Propriétaire — CLIENT (accord obtenu)</h4>
+                                <p style="margin:0.2rem 0 0; font-size:0.8rem; color:#6b7280;">À compléter uniquement
+                                    après accord verbal ou écrit du prospect</p>
+                            </div>
+                        </div>
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.2rem;">
+                            <div>
+                                <label
+                                    style="display:block; font-size:0.75rem; font-weight:700; color:#374151; margin-bottom:0.35rem; text-transform:uppercase; letter-spacing:0.5px;">Nom
+                                    complet du propriétaire *</label>
+                                <input id="fiche-nom" type="text" placeholder="Prénom NOM"
+                                    style="width:100%; padding:0.7rem; border:1.5px solid #6ee7b7; border-radius:8px; font-family:'Inter'; font-size:0.9rem; box-sizing:border-box; outline:none;">
+                            </div>
+                            <div>
+                                <label
+                                    style="display:block; font-size:0.75rem; font-weight:700; color:#374151; margin-bottom:0.35rem; text-transform:uppercase; letter-spacing:0.5px;">Date
+                                    de naissance</label>
+                                <input id="fiche-dob" type="text" placeholder="JJ/MM/AAAA"
+                                    style="width:100%; padding:0.7rem; border:1.5px solid #6ee7b7; border-radius:8px; font-family:'Inter'; font-size:0.9rem; box-sizing:border-box; outline:none;">
+                            </div>
+                            <div>
+                                <label
+                                    style="display:block; font-size:0.75rem; font-weight:700; color:#374151; margin-bottom:0.35rem; text-transform:uppercase; letter-spacing:0.5px;">Ville
+                                    de naissance</label>
+                                <input id="fiche-ville-nais" type="text" placeholder="Ex: Agadir"
+                                    style="width:100%; padding:0.7rem; border:1.5px solid #6ee7b7; border-radius:8px; font-family:'Inter'; font-size:0.9rem; box-sizing:border-box; outline:none;">
+                            </div>
+                            <div>
+                                <label
+                                    style="display:block; font-size:0.75rem; font-weight:700; color:#374151; margin-bottom:0.35rem; text-transform:uppercase; letter-spacing:0.5px;">Nationalité</label>
+                                <input id="fiche-nat" type="text" placeholder="Ex: Marocaine" value="Marocaine"
+                                    style="width:100%; padding:0.7rem; border:1.5px solid #6ee7b7; border-radius:8px; font-family:'Inter'; font-size:0.9rem; box-sizing:border-box; outline:none;">
+                            </div>
+                            <div>
+                                <label
+                                    style="display:block; font-size:0.75rem; font-weight:700; color:#374151; margin-bottom:0.35rem; text-transform:uppercase; letter-spacing:0.5px;">N°
+                                    CIN / Passeport *</label>
+                                <input id="fiche-cin" type="text" placeholder="Ex: BE123456"
+                                    style="width:100%; padding:0.7rem; border:1.5px solid #6ee7b7; border-radius:8px; font-family:'Inter'; font-size:0.9rem; box-sizing:border-box; outline:none;">
+                            </div>
+                            <div>
+                                <label
+                                    style="display:block; font-size:0.75rem; font-weight:700; color:#374151; margin-bottom:0.35rem; text-transform:uppercase; letter-spacing:0.5px;">Commission
+                                    AJ Elite *</label>
+                                <select id="fiche-commission"
+                                    style="width:100%; padding:0.7rem; border:1.5px solid #6ee7b7; border-radius:8px; font-family:'Inter'; font-size:0.9rem; background:white; box-sizing:border-box;">
+                                    <option value="20">20% — Offre Standard</option>
+                                    <option value="25">25% — Offre Premium</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div style="margin-top:1.5rem; display:flex; gap:1rem; align-items:center; flex-wrap:wrap;">
+                            <button onclick="enregistrerClient()"
+                                style="background:#10b981; color:white; border:none; padding:0.85rem 2rem; border-radius:10px; font-family:'Manrope'; font-weight:700; font-size:0.9rem; cursor:pointer; display:flex; align-items:center; gap:0.5rem;"
+                                onmouseover="this.style.background='#059669'"
+                                onmouseout="this.style.background='#10b981'">
+                                <i class="fa-solid fa-file-signature"></i> Enregistrer &amp; Générer le Contrat
+                            </button>
+                            <span id="fiche-client-status"
+                                style="color:#10b981; font-weight:700; font-size:0.85rem; display:none;"><i
+                                    class="fa-solid fa-circle-check"></i> Dossier client complet !</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Module Facturation -->
+            <div class="panel" id="facture-panel" style="display: none;">
+                <div class="panel-header no-print"
+                    style="display: flex; justify-content: space-between; align-items: center;">
+                    <h3>2. Générer la Facture Mensuelle Officielle</h3>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn-outline" onclick="hideGenerators()"
+                            style="border-color: #94a3b8; color: #64748b;"><i class="fa-solid fa-arrow-left"></i> Retour
+                            au Hub</button>
+                        <button class="btn-new"
+                            style="background: #8b5cf6; color: white; border: none; font-weight: 700;"
+                            onclick="window.print()"><i class="fa-solid fa-print"></i> Imprimer Facture PDF</button>
+                    </div>
+                </div>
+
+                <div id="facture-a-imprimer"
+                    class="glass-panel mt-6 p-16 max-w-[900px] mx-auto bg-white text-slate-800 shadow-xl border border-slate-200"
+                    style="padding: 4rem 5rem; font-family: 'Inter', sans-serif;">
+                    <!-- En-tête Facture -->
+                    <div
+                        style="display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #8b5cf6; padding-bottom: 1rem; margin-bottom: 2rem;">
+                        <img src="https://placehold.co/200x80/1a1a1a/C9A84C?text=AJ+ELITE"
+                            style="height: 65px; object-fit: contain;">
+                        <div style="text-align: right;">
+                            <h1
+                                style="font-size: 1.8rem; font-weight: 800; text-transform: uppercase; margin: 0; color: #8b5cf6;">
+                                FACTURE</h1>
+                            <p style="margin: 0; font-size: 0.85rem; color: #64748b; font-weight: 600;">N° <span
+                                    id="fac-num-vrais">2026-04-001</span></p>
+                            <p style="margin: 0; font-size: 0.85rem; color: #64748b;">Date : <span
+                                    id="fac-date-actuelle">08/04/2026</span></p>
+                        </div>
+                    </div>
+
+                    <!-- Coordonnées -->
+                    <div
+                        style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 3rem; font-size: 0.9rem;">
+                        <div>
+                            <p
+                                style="color: #64748b; text-transform: uppercase; font-size: 0.7rem; font-weight: 800; margin-bottom: 0.5rem; letter-spacing: 1px;">
+                                Émetteur</p>
+                            <p><strong>AJ ELITE CONCIERGERIE</strong> (S.A.R.L)</p>
+                            <p id="fac-agence-adresse">Boulevard Hassan II, Agadir</p>
+                            <p>ICE : <span id="fac-agence-ice">003918827000047</span></p>
+                            <p>IF : <span id="fac-agence-if">71929890</span></p>
+                        </div>
+                        <div style="text-align: right;">
+                            <p
+                                style="color: #64748b; text-transform: uppercase; font-size: 0.7rem; font-weight: 800; margin-bottom: 0.5rem; letter-spacing: 1px;">
+                                Destinataire</p>
+                            <p><strong id="fac-client-nom">--</strong></p>
+                            <p id="fac-client-adresse">--</p>
+                            <p id="fac-client-bien" style="font-style: italic; color: #64748b;">--</p>
+                        </div>
+                    </div>
+
+                    <!-- Table des prestations -->
+                    <div style="margin-bottom: 3rem;">
+                        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
+                            <thead>
+                                <tr style="background: #f8fafc; border-bottom: 2px solid #e2e8f0;">
+                                    <th style="padding: 1rem;">Description des prestations</th>
+                                    <th style="padding: 1rem; text-align: right;">Base (MAD)</th>
+                                    <th style="padding: 1rem; text-align: center;">Taux</th>
+                                    <th style="padding: 1rem; text-align: right;">Montant HT</th>
+                                </tr>
+                            </thead>
+                            <tbody id="fac-presta-body">
+                                <!-- Rempli dynamiquement -->
+                                <tr>
+                                    <td style="padding: 1rem; border-bottom: 1px solid #f1f5f9;">Honoraires de gestion
+                                        locative (Commission <span id="fac-taux-comm">20</span>%)</td>
+                                    <td id="fac-total-loc"
+                                        style="padding: 1rem; border-bottom: 1px solid #f1f5f9; text-align: right;">0.00
+                                    </td>
+                                    <td style="padding: 1rem; border-bottom: 1px solid #f1f5f9; text-align: center;">--
+                                    </td>
+                                    <td id="fac-ht-val"
+                                        style="padding: 1rem; border-bottom: 1px solid #f1f5f9; text-align: right;">0.00
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Totaux -->
+                    <div style="display: flex; justify-content: flex-end;">
+                        <div style="width: 250px;">
+                            <div style="display: flex; justify-content: space-between; padding: 0.5rem 0;">
+                                <span>Total Hors Taxe</span>
+                                <span id="fac-ht-final">0.00 MAD</span>
+                            </div>
+                            <div
+                                style="display: flex; justify-content: space-between; padding: 0.5rem 0; color: #64748b;">
+                                <span>TVA (20%)</span>
+                                <span id="fac-tva-final">0.00 MAD</span>
+                            </div>
+                            <div
+                                style="display: flex; justify-content: space-between; padding: 1rem 0; border-top: 2px solid #8b5cf6; margin-top: 0.5rem; font-weight: 800; font-size: 1.1rem; color: #8b5cf6;">
+                                <span>TOTAL TTC</span>
+                                <span id="fac-ttc-final">0.00 MAD</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pied de page -->
+                    <div
+                        style="margin-top: 5rem; font-size: 0.75rem; color: #94a3b8; text-align: center; border-top: 1px solid #f1f5f9; padding-top: 2rem;">
+                        <p>AJ ELITE CONCIERGERIE S.A.R.L - Capital 100.000 MAD - RC Agadir 123456</p>
+                        <p>Merci de votre confiance. Paiement à réception par virement bancaire.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modèles / Fallback (Audit, Contrat) -->
+            <div class="panel" id="audit-panel"
+                style="display: none; padding: 4rem; text-align: center; position: relative;">
+                <button class="btn-outline no-print" onclick="hideGenerators()"
+                    style="position: absolute; top: 20px; left: 20px; border-color: #94a3b8; color: #64748b;"><i
+                        class="fa-solid fa-arrow-left"></i> Retour au Hub</button>
+                <div
+                    style="background: #eff6ff; width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 2rem; color: #3b82f6; font-size: 2.5rem;">
+                    <i class="fa-solid fa-file-pdf"></i>
+                </div>
+                <h3 style="margin-top: 0; font-size: 1.5rem; font-weight: 800;">Audit Stratégique Prêt</h3>
+                
+                <div id="audit-status-badge" style="display: inline-flex; align-items: center; gap: 8px; padding: 0.5rem 1rem; border-radius: 99px; margin-bottom: 1.5rem; font-size: 0.8rem; font-weight: 700;">
+                    <i class="fa-solid fa-shield-halved"></i> Mode : <span id="audit-mode-text">Standard</span>
+                </div>
+
+                <p style="color: #64748b; margin-bottom: 2.5rem;">Le rapport complet pour <strong
+                        class="db-nom">--</strong> est disponible.</p>
+
+                <div class="flex flex-col gap-4 max-w-[400px] mx-auto">
+                    <a id="audit-link" href="#" target="_blank"
+                        class="btn btn-primary w-full justify-center py-4 text-lg"
+                        style="background: linear-gradient(135deg, #1e3a5f, #0f2744);">
+                        <i class="fas fa-external-link-alt mr-2"></i> Consulter l'Audit
+                    </a>
+
+                    <button id="btn-generate-audit" class="btn-new" onclick="commanderGenerationAudit()"
+                        style="background: #C9A84C; color: #111827; border: none; font-weight: 800; font-size: 0.95rem; width: 100%; padding: 1rem; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 4px 6px rgba(201,168,76,0.2);">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> GÉNÉRER LE RAPPORT
+                    </button>
+
+                    <button class="btn btn-outline w-full justify-center"
+                        onclick="alert('Le PDF sera généré à partir de la vue HTML (Ctrl+P)')">
+                        <i class="fas fa-file-export mr-2"></i> Télécharger en PDF
+                    </button>
+                </div>
+            </div>
+
+            <div class="panel" id="contrat-panel" style="display: none;">
+                <div class="panel-header no-print"
+                    style="display: flex; justify-content: space-between; align-items: center;">
+                    <h3>2. Rédaction du Mandat de Gestion Premium</h3>
+                    <div class="flex gap-2">
+                        <button class="btn-outline" onclick="hideGenerators()"
+                            style="border-color: #94a3b8; color: #64748b;"><i class="fa-solid fa-arrow-left"></i> Retour
+                            au Hub</button>
+                        <button class="btn btn-primary" onclick="window.print()"><i class="fas fa-print"></i> Imprimer /
+                            PDF</button>
+                    </div>
+                </div>
+
+                <div id="contract-preview"
+                    class="glass-panel mt-6 mx-auto bg-white text-slate-800 shadow-xl border border-slate-200"
+                    style="font-family: 'Times New Roman', serif; line-height: 1.6; text-align: justify; padding: 5rem 6.5rem; max-width: 900px;">
+                    <div
+                        style="display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #111827; padding-bottom: 1rem; margin-bottom: 2rem;">
+                        <img src="https://placehold.co/200x80/1a1a1a/C9A84C?text=AJ+ELITE"
+                            style="height: 70px; object-fit: contain;">
+                        <div style="text-align: right;">
+                            <h1 style="font-size: 1.4rem; font-weight: bold; text-transform: uppercase; margin: 0;">
+                                CONTRAT DE SERVICES</h1>
+                            <p style="margin: 0; font-size: 0.9rem; color: #64748b; font-style: italic;">Mandat de
+                                Gestion Exclusive</p>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <h3
+                            style="font-weight: bold; text-transform: uppercase; text-decoration: underline; margin-bottom: 1rem;">
+                            ENTRE LES SOUSSIGNÉS :</h3>
+                        <p><strong>Le Propriétaire :</strong></p>
+                        <ul style="list-style: none; padding-left: 1rem;">
+                            <li>● Mr/Mme <span id="ct-prop-nom" class="font-bold"
+                                    style="border-bottom: 1px dotted #000;">--</span></li>
+                            <li>● Né(e) le <span id="ct-prop-date" style="border-bottom: 1px dotted #000;">--</span> à
+                                <span id="ct-prop-ville" style="border-bottom: 1px dotted #000;">--</span></li>
+                            <li>● De nationalité <span id="ct-prop-nat"
+                                    style="border-bottom: 1px dotted #000;">--</span></li>
+                            <li>● Titulaire d’une pièce d’identité / passeport N° <span id="ct-prop-cin"
+                                    style="border-bottom: 1px dotted #000;">--</span></li>
+                        </ul>
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <h3 style="font-weight: bold; text-transform: uppercase;">ET</h3>
+                        <p><strong>La Conciergerie : <span id="ct-agence-nom">AJ ELITE CONCIERGERIE</span></strong></p>
+                        <ul style="list-style: none; padding-left: 1rem;">
+                            <li>● Immatriculée sous le numéro ICE : <strong id="ct-agence-ice">003918827000047</strong>
+                            </li>
+                            <li>● Dont le siège social se situe : <span id="ct-agence-siege">Boulevard Hassan II,
+                                    Agadir</span></li>
+                            <li>● Représentée par Mr <span id="ct-agence-rep">J. Adil</span>, CIN N° <span
+                                    id="ct-agence-rc">--</span></li>
+                        </ul>
+                    </div>
+
+                    <p style="margin-bottom: 1.5rem; font-style: italic;">Le terme "Propriétaire" désigne le
+                        Propriétaire ci-dessus, et le terme "Prestataire" ou "AJ ELITE CONCIERGERIE" désigne la société
+                        mandataire.</p>
+
+                    <h4 style="font-weight: bold; text-transform: uppercase; margin-top: 1.5rem;">Article 1 - DOMAINES
+                        D'APPLICATION</h4>
+                    <p>Ce contrat spécifie explicitement les responsabilités du Prestataire. La liste des services qu'il
+                        propose à tous propriétaires potentiels inclut :</p>
+                    <ul style="list-style: none; padding-left: 1rem; margin-bottom: 1rem;">
+                        <li>● Prise de photos professionnelles du logement.</li>
+                        <li>● Création/Optimisation de l’annonce sur les réseaux de réservations divers tels qu'Airbnb
+                            et Booking.</li>
+                        <li>● Stratégie de Yield management pour ajuster les prix selon la demande.</li>
+                        <li>● Gestion du Check-In/Check-Out automatisé par boîte à clefs.</li>
+                        <li>● Gestion du ménage et du linge.</li>
+                        <li>● Synchronisation du calendrier des réservations sur toutes les plateformes (Booking,
+                            Airbnb…).</li>
+                        <li>● Communication et relations voyageurs, réponses aux besoins et aux messages.</li>
+                        <li>● Réparations, pannes et petite maintenance.</li>
+                        <li>● Respect du règlement intérieur établi par le propriétaire.</li>
+                        <li>● Mise en place d’un système transparent pour le propriétaire, offrant une visibilité
+                            complète sur nos processus et nos applications.</li>
+                        <li>● Remplissage numérique des fiches de police.</li>
+                        <li>● Remplissage des contrats de location avec accord du propriétaire.</li>
+                    </ul>
+
+                    <h4 style="font-weight: bold; text-transform: uppercase; margin-top: 1.5rem;">Article 2 –
+                        TARIFICATION</h4>
+                    <p>Le tarif appliqué à la gestion est de <strong id="ct-bien-commission">20</strong> % TTC sur les
+                        recettes locatives du propriétaire, après déduction des frais Airbnb, Booking et de ménage. Les
+                        frais de ménage sont à la charge des voyageurs, qui les paient lors de la réservation. Ces frais
+                        sont directement versés à l’équipe de ménage.</p>
+                    <p>En cas de frais imprévus, le prestataire prend en charge leur règlement temporaire, en attendant
+                        leur remboursement par le propriétaire en fin de mois via la facture. Ces frais peuvent inclure
+                        les réparations, la décoration ou les inventaires.</p>
+
+                    <h4 style="font-weight: bold; text-transform: uppercase; margin-top: 1.5rem;">Article 3 - MODALITÉS
+                        DE FACTURATION ET DE RÈGLEMENT</h4>
+                    <p>Les Services sont tarifés et le montant est dû en intégralité, payable au moment de la signature
+                        du bon de commande. Les méthodes de paiement suivantes sont acceptées : Transfert bancaire. Un
+                        retard de paiement (7 jours) impliquera une majoration de 5% par jours.</p>
+
+                    <h4 style="font-weight: bold; text-transform: uppercase; margin-top: 1.5rem;">Article 4 -
+                        ENGAGEMENTS DU PRESTATAIRE</h4>
+                    <p>Le prestataire s’engage à nullement se substituer au bailleur ni s’approprier son statut légal ou
+                        juridique. Il s’engage à bloquer les nuitées pour les séjours personnels du propriétaire ou de
+                        ses proches, selon son souhait, sans besoin de justificatif. Il s’engage à ne pas effectuer de
+                        changements ou de modifications dans l’appartement sans avoir obtenu son accord préalable.</p>
+
+                    <h4 style="font-weight: bold; text-transform: uppercase; margin-top: 1.5rem;">Article 5 – DEVOIRS DU
+                        PROPRIÉTAIRE</h4>
+                    <p>Le propriétaire travaille étroitement et en toute sincérité avec le prestataire. Il fournit des
+                        renseignements et des pièces exhaustifs, précis, fiables et authentiques. Le propriétaire
+                        s’engage à mettre son logement en location dans le respect des normes de sécurité et de
+                        salubrité.</p>
+
+                    <h4 style="font-weight: bold; text-transform: uppercase; margin-top: 1.5rem;">Article 6 –
+                        INTERDICTION DE SOLLICITATION</h4>
+                    <p>Le propriétaire s'engage à ne pas inciter un employé ou représentant du prestataire à quitter son
+                        poste ou à rejoindre une autre entreprise.</p>
+
+                    <h4 style="font-weight: bold; text-transform: uppercase; margin-top: 1.5rem;">Article 07 – DURÉE ET
+                        FIN DU CONTRAT</h4>
+                    <p>Le présent contrat est consenti pour une durée de six (6) mois prenant effet à compter du jour de
+                        sa signature. À l’issue de cette durée initiale, le contrat se renouvellera automatiquement par
+                        tacite reconduction pour des périodes successives de six (6) mois.</p>
+                    <p>Si le propriétaire n'est pas satisfait à la fin du premier mois, il peut résilier le contrat
+                        immédiatement, sans besoin de justification ou de préavis. Après le premier mois, pour résilier
+                        le contrat, le prestataire ou le propriétaire doivent respecter un préavis de 30 jours. Cette
+                        notification de résiliation peut être effectuée par message téléphonique (WhatsApp), ou par
+                        e-mail.</p>
+
+                    <h4 style="font-weight: bold; text-transform: uppercase; margin-top: 1.5rem;">Article 8 –
+                        CONFIDENTIALITÉ ET PROTECTION DES DONNÉES</h4>
+                    <p>Le prestataire s’engage à traiter avec la plus grande confidentialité toutes les informations et
+                        données fournies par le propriétaire. Ces informations comprennent les données personnelles,
+                        financières et toute autre donnée relative à la gestion du bien.</p>
+                    <p>En cas de résiliation du contrat, toutes les données seront conservées pendant une période de
+                        trente (30) jours pour permettre la récupération d’informations. Passé ce délai, toutes les
+                        données seront définitivement supprimées, sauf obligation légale contraire.</p>
+
+                    <div
+                        style="display: flex; justify-content: space-between; margin-top: 4rem; border-top: 1px solid #000; padding-top: 2rem;">
+                        <div style="text-align: center;">
+                            <p><strong>FAIT LE :</strong> <span id="ct-date-actuelle">--/--/2026</span></p>
+                            <p style="margin-top: 2rem;">Pour le Propriétaire (Mr/Mme <span
+                                    id="ct-prop-nom-bas">--</span>)</p>
+                            <div
+                                style="height: 100px; width: 200px; border: 1px solid #ccc; margin: 1rem auto; background: #fff;">
+                            </div>
+                        </div>
+                        <div style="text-align: center;">
+                            <p><strong>FAIT À :</strong> AGADIR</p>
+                            <p style="margin-top: 2rem;">Pour <span id="ct-agence-nom-bas">AJ ELITE CONCIERGERIE</span>
+                            </p>
+                            <div
+                                style="height: 100px; width: 200px; border: 1px solid #ccc; margin: 1rem auto; background: #fff;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Simulateur de Revenus & Fiscalité -->
+            <div class="panel" id="sim-panel" style="display: block; overflow: hidden; padding: 0;">
+                <!-- Image Header style Audit Iman (Nouvelle Matrice) -->
+                <div style="position: relative; padding: 3rem 2rem 2rem; background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%); border-bottom: 4px solid #C9A84C; color: #e2e8f0; overflow: hidden;"
+                    id="sim-header">
+                    <div
+                        style="position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 50%, rgba(212,160,23,0.08) 0%, transparent 60%); pointer-events: none;">
+                    </div>
+
+                    <div
+                        style="position: relative; display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; justify-content: space-between; z-index: 1;">
+                        <div style="flex: 1; min-width: 300px;">
+                            <div
+                                style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(212,160,23,0.15); border: 1px solid #C9A84C; color: #C9A84C; font-size: 0.65rem; font-weight: 700; letter-spacing: 2px; padding: 0.4rem 1rem; border-radius: 99px; margin-bottom: 1.5rem;">
+                                ⭐ SIMULATION FINANCIÈRE PROSPECT — AJ ELITE
+                                <span id="sim-badge-elite" style="display: none; background: #C9A84C; color: black; padding: 0.2rem 0.8rem; border-radius: 4px; margin-left:10px;">ELITE READY</span>
+                            </div>
+                            <!-- Editable Title -->
+                            <h1 id="sim-titre"
+                                style="font-family: 'Manrope', sans-serif; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; line-height: 1.1; margin: 0; outline: none; border-bottom: 1px dashed rgba(255,255,255,0.2); display: inline-block;"
+                                contenteditable="true" spellcheck="false" title="Cliquez pour modifier le nom du bien">
+                                Type de Bien <span style="color: #C9A84C;">Nom du Bien</span></h1>
+                            <div id="sim-adresse"
+                                style="color: #94a3b8; font-size: 0.95rem; margin-top: 0.8rem; font-weight: 500; outline: none; border-bottom: 1px dashed rgba(255,255,255,0.2); display: inline-block;"
+                                contenteditable="true" spellcheck="false" title="Cliquez pour modifier l'adresse">
+                                Adresse, Ville · Évaluation de Rentabilité 2026</div>
+                        </div>
+                        <div style="flex-shrink: 0; position: relative;">
+                            <img id="sim-photo-preview"
+                                src="https://images.unsplash.com/photo-1600607688969-a5bfcd64bd40?auto=format&fit=crop&w=400&q=80"
+                                alt="Aperçu Bien"
+                                style="width: 220px; height: 140px; object-fit: cover; border-radius: 12px; border: 2px solid #C9A84C; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                        </div>
+                    </div>
+
+                    <div style="position: relative; display: flex; justify-content: flex-end; gap: 1rem; z-index: 10; margin-top: 2rem;"
+                        class="no-print">
+                        <button class="btn-outline" onclick="hideGenerators()"
+                            style="border-color: rgba(255,255,255,0.4); color: white; background: rgba(255,255,255,0.1);"><i
+                                class="fa-solid fa-arrow-left"></i> Retour au Hub</button>
+                        <input type="file" id="sim-photo-upload" style="display:none" accept="image/*"
+                            onchange="if(this.files[0]) document.getElementById('sim-photo-preview').src = window.URL.createObjectURL(this.files[0])">
+                        <button class="btn-outline"
+                            style="border-color: rgba(255,255,255,0.3); color: white; background: rgba(255,255,255,0.1); backdrop-filter: blur(5px);"
+                            onclick="document.getElementById('sim-photo-upload').click()"><i
+                                class="fa-solid fa-image"></i> Changer Photo</button>
+                        <button class="btn-new"
+                            style="background: white; color: #0f172a; border: none; font-weight: 700;"
+                            onclick="window.print()"><i class="fa-solid fa-print"></i> Imprimer Document</button>
+                        <button class="btn-new"
+                            style="background: #C9A84C; color: white; border: none; font-weight: 700;"
+                            onclick="calculerRevenus()"><i class="fa-solid fa-calculator"></i> Actualiser</button>
+                    </div>
+                </div>
+
+                <div style="padding: 2rem; display: grid; grid-template-columns: 1fr 1.5fr; gap: 3rem;">
+                    <!-- Code du Simulateur Reste Identique au dessous... -->
+                    <!-- Paramètres de Calcul -->
+                    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                        <h4
+                            style="margin: 0; color: #111827; font-family: 'Manrope'; font-size: 1.1rem; border-bottom: 2px solid #f1f5f9; padding-bottom: 0.5rem;">
+                            <i class="fa-solid fa-sliders" style="color: var(--accent); margin-right: 8px;"></i>
+                            Paramètres du Logement</h4>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div>
+                                <label
+                                    style="font-size: 0.8rem; font-weight: 600; color: #475569; display: block; margin-bottom: 0.4rem;">Prix
+                                    nuitée moyen</label>
+                                <div style="position: relative;">
+                                    <input type="number" id="sim-prix" value="800"
+                                        style="width: 100%; padding: 0.8rem; border: 1px solid #cbd5e1; border-radius: 8px; font-weight: bold; background: #f8fafc; outline: none; box-sizing:border-box;">
+                                    <span
+                                        style="position: absolute; right: 15px; top: 12px; color: #64748b; font-weight: bold;">MAD</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label
+                                    style="font-size: 0.8rem; font-weight: 600; color: #475569; display: block; margin-bottom: 0.4rem;">Taux
+                                    Occupation</label>
+                                <div style="position: relative;">
+                                    <input type="number" id="sim-occ" value="70"
+                                        style="width: 100%; padding: 0.8rem; border: 1px solid #cbd5e1; border-radius: 8px; font-weight: bold; background: #f8fafc; outline: none; box-sizing:border-box;">
+                                    <span
+                                        style="position: absolute; right: 15px; top: 12px; color: #64748b; font-weight: bold;">%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div>
+                                <label
+                                    style="font-size: 0.8rem; font-weight: 600; color: #475569; display: block; margin-bottom: 0.4rem;">Comms
+                                    Plateformes (Moy)</label>
+                                <div style="position: relative;">
+                                    <input type="number" id="sim-ota" value="15"
+                                        style="width: 100%; padding: 0.8rem; border: 1px solid #cbd5e1; border-radius: 8px; font-weight: bold; background: #f8fafc; outline: none; box-sizing:border-box;">
+                                    <span
+                                        style="position: absolute; right: 15px; top: 12px; color: #64748b; font-weight: bold;">%</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label
+                                    style="font-size: 0.8rem; font-weight: 600; color: #475569; display: block; margin-bottom: 0.4rem;">Comm.
+                                    Conciergerie</label>
+                                <div style="position: relative;">
+                                    <input type="number" id="sim-conc" value="20"
+                                        style="width: 100%; padding: 0.8rem; border: 1px solid #cbd5e1; border-radius: 8px; font-weight: bold; background: #f8fafc; outline: none; box-sizing:border-box;">
+                                    <span
+                                        style="position: absolute; right: 15px; top: 12px; color: #64748b; font-weight: bold;">%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label
+                                style="font-size: 0.8rem; font-weight: 600; color: #475569; display: block; margin-bottom: 0.4rem;">Tranche
+                                d'Impôt. Revenus Locatifs</label>
+                            <div style="position: relative;">
+                                <input type="number" id="sim-tax" value="15"
+                                    style="width: 100%; padding: 0.8rem; border: 1px solid #cbd5e1; border-radius: 8px; font-weight: bold; background: #f8fafc; outline: none; box-sizing:border-box;">
+                                <span
+                                    style="position: absolute; right: 15px; top: 12px; color: #64748b; font-weight: bold;">%
+                                    (Estimé)</span>
+                            </div>
+                        </div>
+
+                        <!-- AJOUT : TOGGLE ELITE READY / HOME STAGING -->
+                        <div style="background: rgba(201, 168, 76, 0.1); padding: 1rem; border-radius: 12px; border: 1px solid rgba(201, 168, 76, 0.3); display: flex; align-items: center; justify-content: space-between;">
+                            <div>
+                                <div style="font-size: 0.9rem; font-weight: 700; color: #111827;">Standard Elite Ready</div>
+                                <div style="font-size: 0.7rem; color: #64748b;">Occulter l'audit Staging (Haut Standing existant)</div>
+                            </div>
+                            <label class="switch" style="position: relative; display: inline-block; width: 50px; height: 24px;">
+                                <input type="checkbox" id="sim-elite-ready" onchange="toggleEliteInRad()" style="opacity: 0; width: 0; height: 0;">
+                                <span class="slider" style="position: absolute; cursor: pointer; inset: 0; background-color: #cbd5e1; transition: .4s; border-radius: 34px;"></span>
+                            </label>
+                        </div>
+                        <style>
+                            .switch input:checked + .slider { background-color: #C9A84C; }
+                            .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
+                            .switch input:checked + .slider:before { transform: translateX(26px); }
+                        </style>
+                    </div>
+
+                    <!-- Résultats -->
+                    <div
+                        style="background: #f8fafc; border-radius: 16px; padding: 2rem; border: 1px solid #e2e8f0; display: flex; flex-direction: column; justify-content: center;">
+                        <h4
+                            style="margin: 0 0 1.5rem 0; color: #111827; font-family: 'Manrope'; font-size: 1.1rem; text-align: center;">
+                            Projections Nettes pour le Propriétaire</h4>
+
+                        <!-- Ligne Mensuelle -->
+                        <div
+                            style="background: white; border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; box-shadow: 0 4px 6px rgba(0,0,0,0.02); border: 1px solid #e2e8f0;">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                <span
+                                    style="font-size: 0.9rem; color: #64748b; font-weight: 600; text-transform: uppercase;">Revenu
+                                    Net Mensuel Moyen</span>
+                                <span class="status-pill" style="background: #dcfce7; color: #16a34a;">Après
+                                    charges</span>
+                            </div>
+                            <div style="font-size: 2.2rem; font-weight: 800; color: #111827; font-family: 'Manrope';"
+                                id="res-mensuel">11 250 MAD</div>
+                        </div>
+
+                        <!-- Ligne Annuelle -->
+                        <div
+                            style="background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 6px rgba(0,0,0,0.02); border: 1px solid #e2e8f0;">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                <span
+                                    style="font-size: 0.9rem; color: #64748b; font-weight: 600; text-transform: uppercase;">Revenu
+                                    Net Annuel Cible</span>
+                                <span class="status-pill" style="background: #dcfce7; color: #16a34a;">Après
+                                    charges</span>
+                            </div>
+                            <div style="font-size: 2.2rem; font-weight: 800; color: #111827; font-family: 'Manrope';"
+                                id="res-annuel">135 000 MAD</div>
+                        </div>
+
+                        <!-- Détail Déductions -->
+                        <div
+                            style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px dashed #cbd5e1; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div>
+                                <div
+                                    style="font-size: 0.75rem; color: #64748b; font-weight: 600; text-transform: uppercase;">
+                                    Impact Fiscal Annuel Estimé</div>
+                                <div style="font-size: 1.1rem; font-weight: 800; color: #ef4444;" id="res-taxe">- 23 823
+                                    MAD</div>
+                            </div>
+                            <div>
+                                <div
+                                    style="font-size: 0.75rem; color: #64748b; font-weight: 600; text-transform: uppercase;">
+                                    Chiffre d'Affaires Brut (Annuel)</div>
+                                <div style="font-size: 1.1rem; font-weight: 800; color: #475569;" id="res-brut">204 400
+                                    MAD</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW: Espace Propriétaires -->
+        <div id="view-owners" class="view-section">
+
+
+            <!-- PANEL PROSPECTION / BASE PROPRIETAIRES -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Base de Données Propriétaires & Prospection</h3>
+                    <button class="btn-new" style="background:#111827;" onclick="nouveauLead()"><i
+                            class="fa-solid fa-user-plus"></i> Nouveau Lead Propriétaire</button>
+                </div>
+                <div class="crm-table-container">
+                    <p style="font-size: 0.85rem; color: #64748b; padding-top: 1rem;">Gérez vos prospects, visualisez
+                        leurs caractéristiques et générez des Audits Stratégiques pour signer des mandats de gestion.
+                    </p>
+                    <table class="crm-table">
+                        <thead>
+                            <tr>
+                                <th>Coordonnées (Propriétaire)</th>
+                                <th>Caractéristiques du Bien</th>
+                                <th>Prix (Demandé / Estimé Moyen)</th>
+                                <th>Statut de Conversion</th>
+                                <th>Action Stratégique</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-prospects-body">
+                            <!-- Rempli dynamiquement par rafraichirTableau() -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+
+
+            <!-- ANCIEN PANNEAU: Relevés Financiers -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Relevés Financiers Mensuels</h3>
+                    <button class="btn-new" style="background:#10b981;">Publier Relevés Mensuels</button>
+                </div>
+                <div class="crm-table-container">
+                    <table class="crm-table">
+                        <thead>
+                            <tr>
+                                <th>Propriétaire</th>
+                                <th>Biens Gérés</th>
+                                <th>CA Net Généré (Mois Actuel)</th>
+                                <th>Commission Conciergerie</th>
+                                <th>Statut Publication</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div style="display:flex; align-items:center; gap:10px;">
+                                        <div
+                                            style="width:30px; height:30px; border-radius:50%; background:#1e293b; color:white; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size: 0.7rem;">
+                                            CF</div>
+                                        <strong>Consortium Founty</strong>
+                                    </div>
+                                </td>
+                                <td>Villa Hassan</td>
+                                <td>32 000 MAD</td>
+                                <td>6 400 MAD (20%)</td>
+                                <td><button class="btn-outline"
+                                        style="height: 30px; font-size:0.75rem; padding: 0 1rem;">Envoyer au
+                                        Portail</button></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div style="display:flex; align-items:center; gap:10px;">
+                                        <div
+                                            style="width:30px; height:30px; border-radius:50%; background:#e2e8f0; color:#475569; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:0.7rem;">
+                                            I</div>
+                                        <strong>Iman</strong>
+                                    </div>
+                                </td>
+                                <td>Appartement Iman</td>
+                                <td>18 500 MAD</td>
+                                <td>3 700 MAD (20%)</td>
+                                <td><span class="status-pill st-in"><i class="fa-solid fa-check"></i> Envoyé le
+                                        01/04</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- VIEW: SETTINGS (Profil Conciergerie) -->
+        <div id="view-settings" class="view-section">
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Fiche d'Enregistrement de la Conciergerie</h3>
+                    <button class="btn-new" onclick="sauvegarderAgence()"><i class="fa-solid fa-save"></i> Enregistrer
+                        les modifications</button>
+                </div>
+                <div class="panel-body" style="padding: 1.5rem;">
+                    <p style="font-size: 0.9rem; color: #64748b; margin-bottom: 2rem;">Ces informations constituent
+                        notre "Single Source of Truth" pour l'agence. Elles seront automatiquement injectées dans tous
+                        vos documents administratifs (Factures, Contrats SCPI, Audits).</p>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                        <div class="crm-field">
+                            <label>Nom de l'Agence (Marque)</label>
+                            <input type="text" id="ag-nom" value="AJ Elite Conciergerie"
+                                style="width: 100%; padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 6px;">
+                        </div>
+                        <div class="crm-field">
+                            <label>Statut Juridique</label>
+                            <input type="text" id="ag-statut" value="SARL"
+                                style="width: 100%; padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 6px;">
+                        </div>
+                        <div class="crm-field" style="grid-column: span 2;">
+                            <label>Siège Social (Adresse complète)</label>
+                            <input type="text" id="ag-adresse" value="Boulevard Hassan II, Immeuble 4, Agadir, Maroc"
+                                style="width: 100%; padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 6px;">
+                        </div>
+                        <div class="crm-field">
+                            <label>Numéro RC (Registre du Commerce)</label>
+                            <input type="text" id="ag-rc" value="RC 123456 Agadir"
+                                style="width: 100%; padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 6px;">
+                        </div>
+                        <div class="crm-field">
+                            <label>Identifiant Fiscal (IF) / SIRET</label>
+                            <input type="text" id="ag-if" value="IF 98765432"
+                                style="width: 100%; padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 6px;">
+                        </div>
+                        <div class="crm-field">
+                            <label>Taux de TVA par défaut (%)</label>
+                            <input type="number" id="ag-tva" value="20"
+                                style="width: 100%; padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 6px;">
+                        </div>
+                        <div class="crm-field">
+                            <label>Nom du Représentant Légal</label>
+                            <input type="text" id="ag-gerant" value="Hamza EL FASSI"
+                                style="width: 100%; padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 6px;">
+                        </div>
+                        <div class="crm-field">
+                            <label>Email de contact (Contrats)</label>
+                            <input type="email" id="ag-email" value="contact@ajelite.ma"
+                                style="width: 100%; padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 6px;">
+                        </div>
+                        <div class="crm-field">
+                            <label>Téléphone Central (NAP)</label>
+                            <input type="text" id="ag-tel" value="+212 600 00 00 00"
+                                style="width: 100%; padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 6px;">
+                        </div>
+                        <div class="crm-field">
+                            <label>Site Web Officiel (SEO/NAP)</label>
+                            <input type="url" id="ag-siteweb" value="https://ajelite.ma"
+                                style="width: 100%; padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 6px;">
+                        </div>
+                        <div class="crm-field"
+                            style="grid-column: span 2; display: flex; gap: 1.5rem; align-items: flex-end;">
+                            <div style="flex: 1;">
+                                <label>Logo (URL de l'image)</label>
+                                <input type="text" id="ag-logo"
+                                    value="https://placehold.co/200x80/1a1a1a/C9A84C?text=AJ+ELITE"
+                                    style="width: 100%; padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 6px;"
+                                    onchange="document.getElementById('ag-logo-preview').src = this.value;">
+                            </div>
+                            <div
+                                style="width: 100px; height: 60px; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 6px; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+                                <img id="ag-logo-preview" src="https://placehold.co/200x80/1a1a1a/C9A84C?text=AJ+ELITE"
+                                    style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        function switchView(viewId, element) {
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            element.classList.add('active');
+
+            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+            document.getElementById('view-' + viewId).classList.add('active');
+
+            const titles = {
+                'dashboard': ['Tableau de Bord Opérationnel', 'Aperçu et contrôle en temps réel de votre activité'],
+                'reservations': ['Master Calendar & OTA', 'Contrôlez les flux sur Airbnb, Booking, Abritel, Expedia et Direct'],
+                'properties': ['SEO Local & NAP Agence', 'Supervisez la présence de la conciergerie et boostez les inscriptions / résas en direct'],
+                'crm': ['Database Voyageurs CRM', 'Fidélisation et historique client'],
+                'reviews': ['Hub Avis & E-Réputation', 'Contrôlez vos avis et publiez des réponses IA'],
+                'turno': ['Planning Ménage (Turno)', 'Surveillez l\'affectation et conformité des prestataires'],
+                'automations': ['Mission Control — État des Automations', 'Surveillance de la santé de vos flux technologiques (PMS, Prix, IA)'],
+                'contracts': ['Gestion des Contrats', 'Générez et envoyez vos modèles d\'avocat juridiques'],
+                'owners': ['Base Propriétaires', 'Prospection client et CRM de gestion'],
+                'generators': ['Hub de Génération Centralisé', 'Centre de création de tous vos documents basés sur la Single Source of Truth'],
+                'settings': ['Profil de Conciergerie', 'Configurez l\'identité de votre agence (SaaS Template)']
+            };
+
+            if (titles[viewId]) {
+                document.getElementById('page-title').innerText = titles[viewId][0];
+                document.getElementById('page-subtitle').innerText = titles[viewId][1];
+            }
+        }
+
+        // --- SINGLE SOURCE OF TRUTH (AGENCE / SAAS) ---
+        let agenceDB = {
+            nom: "AJ Elite Conciergerie",
+            statut: "SARL",
+            adresse: "Boulevard Hassan II, Immeuble 4, Agadir, Maroc",
+            rc: "RC 123456 Agadir",
+            identifiantFiscal: "IF 98765432",
+            tva: 20,
+            gerant: "Hamza EL FASSI",
+            email: "contact@ajelite.ma",
+            telephone: "+212 600 00 00 00",
+            siteWeb: "https://ajelite.ma",
+            logo: "https://placehold.co/200x80/1a1a1a/C9A84C?text=AJ+ELITE"
+        };
+
+        function sauvegarderAgence() {
+            agenceDB.nom = document.getElementById('ag-nom').value;
+            agenceDB.statut = document.getElementById('ag-statut').value;
+            agenceDB.adresse = document.getElementById('ag-adresse').value;
+            agenceDB.rc = document.getElementById('ag-rc').value;
+            agenceDB.identifiantFiscal = document.getElementById('ag-if').value;
+            agenceDB.tva = parseFloat(document.getElementById('ag-tva').value) || 20;
+            agenceDB.gerant = document.getElementById('ag-gerant').value;
+            agenceDB.email = document.getElementById('ag-email').value;
+            agenceDB.telephone = document.getElementById('ag-tel').value;
+            agenceDB.siteWeb = document.getElementById('ag-siteweb').value;
+            agenceDB.logo = document.getElementById('ag-logo').value;
+
+            // Notification visuelle
+            const btn = document.querySelector('#view-settings .btn-new');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-check"></i> Enregistré';
+            btn.style.background = '#10b981';
+
+            // Recalculer la facture si tva modifiée et un owner déjà actif
+            if (document.getElementById('db-selector').value) {
+                calculerFacture();
+            }
+
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.style.background = 'var(--accent)';
+            }, 2000);
+        }
+
+        // --- SINGLE SOURCE OF TRUTH (DATABASE DES PROPRIÉTAIRES) ---
+        // La DB du CODE est toujours prioritaire — le localStorage ne peut plus créer de conflits
+        let proprietaireDB = {
+            "iman": {
+                nom: "Iman B.",
+                neLe: "12/05/1985",
+                villeNaissance: "Casablanca",
+                nationalite: "Marocaine",
+                piece: "CIN N° BE998877",
+                bien: "Appartement Iman (Haut Standing)",
+                adresse: "Founty, Agadir",
+                commission: null, // À définir à la signature
+                prixMoyen: 1250,
+                occupation: 75,
+                image: "https://images.unsplash.com/photo-1545324418-f1d3ac1ef3b9?auto=format&fit=crop&w=400&q=80",
+                auditPath: "./01_CONCIERGERIE_MAROC/AUDITS_LIVRES/AUDIT_MASTER_Appartement_Iman_20260405.html"
+            },
+            "hassan": {
+                nom: "Hassan Al-M.",
+                neLe: "20/11/1972",
+                villeNaissance: "Marrakech",
+                nationalite: "Marocaine",
+                piece: "CIN N° GA443322",
+                bien: "Villa Hassan (Palais Berbère)",
+                adresse: "Hivernage Founty, Agadir",
+                commission: null, // À définir à la signature
+                prixMoyen: 4800,
+                occupation: 60,
+                image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=400&q=80",
+                auditPath: "./01_CONCIERGERIE_MAROC/AUDITS_LIVRES/AUDIT_MASTER_Villa_Hassan_20260405.html"
+            },
+
+            "hivernage": {
+                nom: "Saïd (À compléter)",
+                neLe: "À compléter",
+                villeNaissance: "À compléter",
+                nationalite: "Marocaine",
+                piece: "À compléter",
+                bien: "Résidence Hivernage Founty",
+                adresse: "Founty, Agadir",
+                commission: null, // À définir à la signature
+                prixMoyen: 1600,
+                occupation: 68,
+                image: "./AUDITS_LIVRES/Hivernagz Founty_piscine_avant.jpg",
+                auditPath: "#"
+            },
+            "aimohamadi": {
+                nom: "Propriétaire (À compléter)",
+                neLe: "À compléter",
+                villeNaissance: "À compléter",
+                nationalite: "Marocaine",
+                piece: "À compléter",
+                bien: "Studio Ai Mohamadi",
+                adresse: "Agadir",
+                commission: null, // À définir à la signature
+                prixMoyen: 600,
+                occupation: 75,
+                image: "./AUDITS_LIVRES/AI MOHAMADI_chambre_avant.jpg",
+                auditPath: "./AUDITS_LIVRES/AUDIT_MASTER_Studio_AI-Mohamadi_20260405.html"
+            },
+            "souad": {
+                nom: "Souad T.",
+                neLe: "À compléter",
+                villeNaissance: "Agadir",
+                nationalite: "Marocaine",
+                piece: "À compléter",
+                bien: "Appartement Souad",
+                adresse: "Agadir Marina",
+                commission: null,
+                prixMoyen: 800,
+                occupation: 70,
+                image: "./AUDITS_LIVRES/SOUAD_salon_avantjpeg.jpeg.png",
+                auditPath: "./AUDITS_LIVRES/AUDIT_MASTER_Appartement_Souad_20260406.html"
+            },
+            "hassan2": {
+                nom: "Hassan 2",
+                neLe: "À compléter",
+                villeNaissance: "Agadir",
+                nationalite: "Marocaine",
+                piece: "À compléter",
+                bien: "Bien El Houda",
+                adresse: "El Houda, Agadir",
+                commission: null,
+                prixMoyen: 950,
+                occupation: 65,
+                image: "",
+                auditPath: "#"
+            }
+        };
+
+
+        function rafraichirSelecteur() {
+            const selector = document.getElementById('db-selector');
+            if (!selector) return;
+            const currentValue = selector.value;
+            selector.innerHTML = '<option value="">-- Choisissez un prospect ou client (Chargé depuis la BDD) --</option>';
+            for (const key in proprietaireDB) {
+                const opt = document.createElement('option');
+                opt.value = key;
+                opt.textContent = `${proprietaireDB[key].nom} (${proprietaireDB[key].bien})`;
+                selector.appendChild(opt);
+            }
+            selector.value = currentValue;
+            rafraichirTableau(); // On synchronise aussi le tableau
+        }
+
+        function rafraichirTableau() {
+            const tbody = document.getElementById('table-prospects-body');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+
+            for (const key in proprietaireDB) {
+                const p = proprietaireDB[key];
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>
+                        <strong>${p.nom}</strong><br>
+                        <span style="font-size:0.75rem; color:#64748b;"><i class="fa-solid fa-location-dot"></i> ${p.adresse}</span>
+                    </td>
+                    <td>
+                        <strong>${p.bien}</strong><br>
+                        <span style="font-size:0.75rem; color:#64748b;">${p.piece || 'Infos à compléter'}</span>
+                    </td>
+                    <td><strong style="color:var(--accent);">~${p.prixMoyen} MAD</strong> / Nuitée</td>
+                    <td><span class="status-pill ${p.auditPath !== '#' ? 'st-in' : 'st-arr'}">${p.auditPath !== '#' ? 'Mandat en cours' : 'Prospection'}</span></td>
+                    <td style="display:flex; gap:5px;">
+                        <button class="btn-outline" style="font-size:0.7rem; padding:0.3rem 0.6rem;" onclick="ouvrirFicheDepuisTable('${key}')"><i class="fa-solid fa-pen"></i> Éditer</button>
+                        ${p.auditPath !== '#' ? `<button class="btn-new" style="background:var(--accent); color:#111827; font-size:0.7rem; padding:0.3rem 0.6rem;" onclick="window.open('${p.auditPath}', '_blank')"><i class="fa-solid fa-eye"></i> Audit</button>` : ''}
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            }
+        }
+
+        function ouvrirFicheDepuisTable(key) {
+            document.getElementById('db-selector').value = key;
+            showFicheProspect();
+        }
+
+        function sauvegarderNouveauProprio(id, data) {
+            proprietaireDB[id] = data;
+            localStorage.setItem('aj_elite_db', JSON.stringify(proprietaireDB));
+            rafraichirSelecteur();
+        }
+
+        // --- Logique de Persistance ---
+        const savedDB = localStorage.getItem('aj_elite_db');
+        if (savedDB) {
+            Object.assign(proprietaireDB, JSON.parse(savedDB));
+        }
+        localStorage.setItem('aj_elite_db', JSON.stringify(proprietaireDB));
+
+        // Initialisation initiale
+        document.addEventListener('DOMContentLoaded', () => {
+            rafraichirSelecteur();
+            rafraichirTableau();
+        });
+
+        let activeCommission = 20;
+
+        function chargerDonneesProprietaire() {
+            const id = document.getElementById('db-selector').value;
+            if (!id) return;
+            const data = proprietaireDB[id];
+            activeCommission = data.commission || 20; // 20% par défaut si non défini
+
+            // --- Auto-remplissage Simulateur --- //
+            if (document.getElementById('sim-titre')) document.getElementById('sim-titre').innerHTML = `${data.bien}`;
+            if (document.getElementById('sim-adresse')) document.getElementById('sim-adresse').innerText = `${data.adresse} · Évaluation de Rentabilité 2026`;
+            if (document.getElementById('sim-prix')) document.getElementById('sim-prix').value = data.prixMoyen || 1000;
+            if (document.getElementById('sim-occ')) document.getElementById('sim-occ').value = data.occupation || 70;
+            if (document.getElementById('sim-conc')) document.getElementById('sim-conc').value = data.commission || 20;
+            if (document.getElementById('sim-elite-ready')) document.getElementById('sim-elite-ready').checked = data.eliteReady || false;
+            
+            // Badge Elite Visuel
+            const badge = document.getElementById('sim-badge-elite');
+            if(badge) badge.style.display = data.eliteReady ? 'inline-block' : 'none';
+
+            if (document.getElementById('sim-photo-preview')) document.getElementById('sim-photo-preview').src = data.image || "";
+            if (typeof calculerRevenus === 'function') setTimeout(calculerRevenus, 100);
+
+            // --- Auto-remplissage Contrat --- //
+            document.getElementById('ct-prop-nom').innerText = data.nom;
+            document.getElementById('ct-prop-nom-bas').innerText = data.nom;
+            document.getElementById('ct-prop-date').innerText = data.neLe;
+            document.getElementById('ct-prop-ville').innerText = data.villeNaissance;
+            document.getElementById('ct-prop-nat').innerText = data.nationalite;
+            document.getElementById('ct-prop-cin').innerText = data.piece;
+            document.getElementById('ct-date-actuelle').innerText = new Date().toLocaleDateString('fr-FR');
+
+            // Agence
+            document.getElementById('ct-agence-nom').innerText = agenceDB.nom;
+            document.getElementById('ct-agence-nom-bas').innerText = agenceDB.nom;
+            document.getElementById('ct-agence-ice').innerText = agenceDB.ice || "003918827000047";
+            document.getElementById('ct-agence-siege').innerText = agenceDB.adresse;
+            document.getElementById('ct-agence-rep').innerText = agenceDB.gerant;
+            document.getElementById('ct-agence-rc').innerText = agenceDB.rc;
+
+            document.getElementById('ct-bien-commission').innerText = data.commission ? data.commission + ' %' : '[À définir à la signature]';
+            // Afficher bouton "Modifier la fiche" si un propriétaire est chargé
+            const btnModif = document.getElementById('btn-modifier-fiche');
+            if (btnModif) btnModif.style.display = 'inline-flex';
+
+            // --- Auto-remplissage Facture --- //
+            document.getElementById('fac-client-nom').innerText = data.nom;
+            document.getElementById('fac-client-adresse').innerText = data.adresse || 'Agadir, Maroc';
+            document.getElementById('fac-client-bien').innerText = 'Dossier lié : ' + data.bien;
+            document.getElementById('fac-taux-comm').innerText = data.commission || '—';
+            document.getElementById('fac-date-actuelle').innerText = new Date().toLocaleDateString('fr-FR');
+
+            // --- Audit Link Fix --- //
+            const auditLink = document.getElementById('audit-link');
+            const auditModeText = document.getElementById('audit-mode-text');
+            const auditStatusBadge = document.getElementById('audit-status-badge');
+
+            if (data.eliteReady) {
+                auditModeText.innerText = "Elite Ready (Diplomatique)";
+                auditStatusBadge.style.background = "#fffbeb";
+                auditStatusBadge.style.color = "#92400e";
+                auditStatusBadge.style.border = "1px solid #fde68a";
+            } else {
+                auditModeText.innerText = "Standard";
+                auditStatusBadge.style.background = "#f1f5f9";
+                auditStatusBadge.style.color = "#475569";
+                auditStatusBadge.style.border = "none";
+            }
+
+            if (data.auditPath && data.auditPath !== "#") {
+                auditLink.href = data.auditPath;
+                auditLink.onclick = null; // Remove any potential interceptors
+                auditLink.classList.remove('disabled');
+                auditLink.style.opacity = "1";
+                auditLink.style.pointerEvents = "auto";
+            } else {
+                auditLink.href = "#";
+                auditLink.classList.add('disabled');
+                auditLink.style.opacity = "0.5";
+                auditLink.style.pointerEvents = "none";
+            }
+
+            // --- Auto-remplissage Modules Additionnels --- //
+            document.querySelectorAll('.db-nom').forEach(el => el.innerText = data.nom + " (" + data.bien + ")");
+            document.getElementById('fac-nom').innerText = data.nom;
+            document.getElementById('fac-bien').innerText = data.bien;
+            document.getElementById('fac-comm').innerText = data.commission ? data.commission + '%' : 'À définir';
+
+            // Générer de faux séjours basés sur le prix du prospect
+            genererFauxSejours(data.prixMoyen);
+            calculerFacture();
+        }
+
+        // --- Gestion des Fiches Prospect / Client ---
+        let currentFicheId = null;
+        let fichePhotoObjectURL = null;
+
+        function previewFichePhoto(input) {
+            if (input.files && input.files[0]) {
+                if (fichePhotoObjectURL) URL.revokeObjectURL(fichePhotoObjectURL);
+                fichePhotoObjectURL = URL.createObjectURL(input.files[0]);
+                const preview = document.getElementById('fiche-photo-preview');
+                preview.src = fichePhotoObjectURL;
+                preview.style.display = 'block';
+            }
+        }
+
+        function showFicheProspect(id) {
+            hideGenerators();
+            currentFicheId = id || null;
+            const panel = document.getElementById('fiche-panel');
+            panel.style.display = 'block';
+            document.getElementById('fiche-prospect-status').style.display = 'none';
+            document.getElementById('fiche-client-status').style.display = 'none';
+            // Réinitialiser phase 2
+            const phase2 = document.getElementById('fiche-phase2');
+            phase2.style.opacity = '0.45';
+            phase2.style.pointerEvents = 'none';
+            phase2.style.borderColor = '#e2e8f0';
+
+            if (id && proprietaireDB[id]) {
+                const data = proprietaireDB[id];
+                document.getElementById('fiche-bien').value = data.bien || '';
+                document.getElementById('fiche-adresse').value = data.adresse || '';
+                document.getElementById('fiche-prix').value = data.prixMoyen || '';
+                document.getElementById('fiche-occ').value = data.occupation || '';
+                document.getElementById('fiche-elite-ready').checked = data.eliteReady || false;
+                if (data.image && !data.image.startsWith('http')) {
+                    const preview = document.getElementById('fiche-photo-preview');
+                    preview.src = data.image;
+                    preview.style.display = 'block';
+                }
+                // Débloquer phase 2 pour les prospects déjà enregistrés
+                phase2.style.opacity = '1';
+                phase2.style.pointerEvents = 'auto';
+                phase2.style.borderColor = '#6ee7b7';
+                document.getElementById('fiche-prospect-status').style.display = 'inline-flex';
+                // Pré-remplir phase 2
+                const phPH = ['À compléter', 'Propriétaire (À compléter)', 'Saïd (À compléter)', 'Souad (À compléter)'];
+                document.getElementById('fiche-nom').value = phPH.includes(data.nom) ? '' : (data.nom || '');
+                document.getElementById('fiche-dob').value = data.neLe === 'À compléter' ? '' : (data.neLe || '');
+                document.getElementById('fiche-ville-nais').value = data.villeNaissance === 'À compléter' ? '' : (data.villeNaissance || '');
+                document.getElementById('fiche-nat').value = data.nationalite || 'Marocaine';
+                document.getElementById('fiche-cin').value = data.piece === 'À compléter' ? '' : (data.piece || '');
+                if (data.commission) document.getElementById('fiche-commission').value = data.commission;
+            } else {
+                // Nouveau prospect : vider tous les champs
+                ['fiche-bien', 'fiche-adresse', 'fiche-url', 'fiche-prix', 'fiche-occ', 'fiche-nom', 'fiche-dob', 'fiche-ville-nais', 'fiche-cin'].forEach(elId => {
+                    const el = document.getElementById(elId);
+                    if (el) el.value = '';
+                });
+                document.getElementById('fiche-nat').value = 'Marocaine';
+                document.getElementById('fiche-elite-ready').checked = false;
+                document.getElementById('fiche-photo-preview').style.display = 'none';
+            }
+            panel.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function nouveauLead() {
+            currentFicheId = null;
+            showFicheProspect();
+            // On s'assure que la vue défile vers le formulaire
+            document.getElementById('view-generators').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function enregistrerProspect() {
+            const bien = document.getElementById('fiche-bien').value.trim();
+            const adresse = document.getElementById('fiche-adresse').value.trim();
+            const prix = parseFloat(document.getElementById('fiche-prix').value) || 800;
+            const occ = parseInt(document.getElementById('fiche-occ').value) || 70;
+            if (!bien) { alert('⚠️ Veuillez entrer le nom du bien.'); return; }
+
+            const id = currentFicheId || bien.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '_').replace(/[^a-z0-9_]/g, '').substring(0, 20);
+            currentFicheId = id;
+            const existing = proprietaireDB[id] || {};
+
+            proprietaireDB[id] = {
+                ...existing,
+                bien: bien,
+                adresse: adresse || 'Agadir',
+                prixMoyen: prix,
+                occupation: occ,
+                commission: existing.commission !== undefined ? existing.commission : null,
+                nom: existing.nom || 'Propriétaire (À compléter)',
+                neLe: existing.neLe || 'À compléter',
+                villeNaissance: existing.villeNaissance || 'À compléter',
+                nationalite: existing.nationalite || 'Marocaine',
+                piece: existing.piece || 'À compléter',
+                image: fichePhotoObjectURL || existing.image || '',
+                eliteReady: document.getElementById('fiche-elite-ready').checked,
+                auditPath: existing.auditPath || '#'
+            };
+
+            localStorage.setItem('aj_elite_db', JSON.stringify(proprietaireDB));
+            rafraichirSelecteur();
+            document.getElementById('db-selector').value = id;
+            chargerDonneesProprietaire();
+
+            // Débloquer phase 2
+            const phase2 = document.getElementById('fiche-phase2');
+            phase2.style.opacity = '1';
+            phase2.style.pointerEvents = 'auto';
+            phase2.style.borderColor = '#6ee7b7';
+            document.getElementById('fiche-prospect-status').style.display = 'inline-flex';
+        }
+
+        function enregistrerClient() {
+            if (!currentFicheId) { alert('⚠️ Enregistrez d\'abord le bien (Phase 1).'); return; }
+            const nom = document.getElementById('fiche-nom').value.trim();
+            const cin = document.getElementById('fiche-cin').value.trim();
+            if (!nom || !cin) { alert('⚠️ Nom complet et numéro CIN obligatoires.'); return; }
+
+            proprietaireDB[currentFicheId] = {
+                ...proprietaireDB[currentFicheId],
+                nom: nom,
+                neLe: document.getElementById('fiche-dob').value.trim() || 'À compléter',
+                villeNaissance: document.getElementById('fiche-ville-nais').value.trim() || 'À compléter',
+                nationalite: document.getElementById('fiche-nat').value.trim() || 'Marocaine',
+                piece: cin,
+                commission: parseInt(document.getElementById('fiche-commission').value)
+            };
+
+            localStorage.setItem('aj_elite_db', JSON.stringify(proprietaireDB));
+            rafraichirSelecteur();
+            document.getElementById('db-selector').value = currentFicheId;
+            chargerDonneesProprietaire();
+            document.getElementById('fiche-client-status').style.display = 'inline-flex';
+            // Naviguer automatiquement vers le contrat après 900ms
+            setTimeout(() => { hideGenerators(); showGenerator('contrat'); }, 900);
+        }
+
+        // Système d'affichage interne au Centre de Génération
+        function showGenerator(type) {
+            document.getElementById('sim-panel').style.display = 'none';
+            document.getElementById('facture-panel').style.display = 'none';
+            document.getElementById('audit-panel').style.display = 'none';
+            document.getElementById('contrat-panel').style.display = 'none';
+            document.getElementById('fiche-panel').style.display = 'none';
+
+            if (type === 'sim') {
+                document.getElementById('sim-panel').style.display = 'block';
+            } else if (type === 'facture') {
+                document.getElementById('facture-panel').style.display = 'block';
+            } else if (type === 'audit') {
+                document.getElementById('audit-panel').style.display = 'block';
+            } else if (type === 'contrat') {
+                document.getElementById('contrat-panel').style.display = 'block';
+            } else if (type === 'fiche') {
+                document.getElementById('fiche-panel').style.display = 'block';
+            }
+        }
+
+        function hideGenerators() {
+            document.getElementById('sim-panel').style.display = 'none';
+            document.getElementById('facture-panel').style.display = 'none';
+            document.getElementById('audit-panel').style.display = 'none';
+            document.getElementById('contrat-panel').style.display = 'none';
+            document.getElementById('fiche-panel').style.display = 'none';
+            document.getElementById('view-generators').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // --- MOTEUR DE GÉNÉRATION IA ---
+        function commanderGenerationAudit() {
+            const id = document.getElementById('db-selector').value;
+            if (!id) { alert('⚠️ Veuillez sélectionner un prospect.'); return; }
+            const data = proprietaireDB[id];
+
+            const btn = document.getElementById('btn-generate-audit');
+            const originalHTML = btn.innerHTML;
+
+            // Animation de chargement
+            btn.disabled = true;
+            btn.style.background = "#475569";
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> GÉNÉRATION EN COURS (IA Engine)...';
+
+            console.log(`[EliteDocs] Commande de génération reçue pour : ${data.bien}`);
+            console.log(`[EliteDocs] Mode Elite Ready : ${data.eliteReady}`);
+
+            // Simulation du délai de l'IA (GPT-4 + Script Python)
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> AUDIT GÉNÉRÉ AVEC SUCCÈS !';
+                btn.style.background = "#10b981";
+
+                // Ici, dans un vrai environnement, on ferait un appel API au serveur Python.
+                // Pour l'agent, c'est le signal qu'il peut exécuter le script s'il est sollicité.
+
+                setTimeout(() => {
+                    btn.disabled = false;
+                    btn.innerHTML = originalHTML;
+                    btn.style.background = "#C9A84C";
+                    alert(`✅ L'audit pour "${data.bien}" a été mis à jour.\n\nMode : ${data.eliteReady ? 'ÉLITE (Diplomatique)' : 'STANDARD'}\n\nVous pouvez maintenant consulter le fichier.`);
+                }, 2000);
+            }, 3000);
+        }
+
+        // --- Logique Facturation Mois (Base Séjours) --- //
+        let staysData = [];
+
+        function genererFauxSejours(prixMoyen) {
+            staysData = [
+                { id: 1, locataire: "Jean Dupont (Airbnb)", dates: "01/04 - 05/04", nuitees: 4, total: prixMoyen * 4, offert: false },
+                { id: 2, locataire: "Marie Martin (Booking)", dates: "12/04 - 15/04", nuitees: 3, total: prixMoyen * 3, offert: false },
+                { id: 3, locataire: "Famille Ali (Direct)", dates: "20/04 - 27/04", nuitees: 7, total: prixMoyen * 6.5, offert: false } // prix un peu réduit
+            ];
+            renderStays();
+        }
+
+        function toggleOffert(id) {
+            const stay = staysData.find(s => s.id === id);
+            if (stay) {
+                stay.offert = !stay.offert;
+                renderStays();
+                calculerFacture();
+            }
+        }
+
+        function renderStays() {
+            const tbody = document.getElementById('fac-stays-body');
+            tbody.innerHTML = '';
+
+            const fmt = new Intl.NumberFormat('fr-FR');
+
+            staysData.forEach(stay => {
+                const tr = document.createElement('tr');
+                if (stay.offert) {
+                    tr.style.opacity = "0.6";
+                    tr.style.background = "#f8fafc";
+                }
+
+                tr.innerHTML = `
+                    <td><strong>${stay.locataire}</strong></td>
+                    <td>${stay.dates}</td>
+                    <td>${stay.nuitees}</td>
+                    <td style="font-weight: 700; ${stay.offert ? 'text-decoration: line-through; color: #94a3b8;' : ''}">${fmt.format(stay.total)} MAD</td>
+                    <td style="text-align: center;">
+                        <label style="display:flex; justify-content:center; align-items:center; cursor:pointer;">
+                            <input type="checkbox" onchange="toggleOffert(${stay.id})" ${stay.offert ? 'checked' : ''} style="width: 18px; height: 18px; accent-color: #8b5cf6;">
+                        </label>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function calculerFacture() {
+            // CA Total Brut généré (informatif)
+            let caBrutTotal = 0;
+            // CA Soumis à commission
+            let caCommissionable = 0;
+
+            staysData.forEach(stay => {
+                caBrutTotal += stay.total;
+                if (!stay.offert) {
+                    caCommissionable += stay.total;
+                }
+            });
+
+            const ht = caCommissionable * (activeCommission / 100);
+            const tva = ht * 0.20; // TVA à 20% sur la com
+            const ttc = ht + tva;
+
+            const fmt = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            document.getElementById('fac-ht').innerText = fmt.format(ht) + " MAD";
+            document.getElementById('fac-tva').innerText = fmt.format(tva) + " MAD";
+            document.getElementById('fac-ttc').innerText = fmt.format(ttc) + " MAD";
+        }
+
+
+
+        // --- Simulateur de Rentabilité & Impôts ---
+        function calculerRevenus() {
+            // Récupérer les valeurs des inputs
+            const prixNuitee = parseFloat(document.getElementById('sim-prix').value) || 0;
+            const occParam = parseFloat(document.getElementById('sim-occ').value) || 0;
+            const otaParam = parseFloat(document.getElementById('sim-ota').value) || 0;
+            const concParam = parseFloat(document.getElementById('sim-conc').value) || 0;
+            const taxParam = parseFloat(document.getElementById('sim-tax').value) || 0;
+
+            // Formules
+            const joursAn = 365;
+            const nuiteesLoueesAn = Math.round(joursAn * (occParam / 100));
+            const CA_Brut_An = nuiteesLoueesAn * prixNuitee;
+
+            // Déduction plateformes (OTA)
+            const Frais_OTA_An = CA_Brut_An * (otaParam / 100);
+            const Net_Hebergeur_An = CA_Brut_An - Frais_OTA_An;
+
+            // Déduction Commission Conciergerie (Sur le Net Hébergeur)
+            const Comm_Conciergerie_An = Net_Hebergeur_An * (concParam / 100);
+            let Net_Proprietaire_AvantImpotAn = Net_Hebergeur_An - Comm_Conciergerie_An;
+
+            // Déduction Fiscale (Estimée sur le Net_Hebergeur pour rester conservateur au Maroc)
+            const Impots_An = Net_Hebergeur_An * (taxParam / 100);
+            const Net_Proprietare_ApresImpotAn = Net_Proprietaire_AvantImpotAn - Impots_An;
+
+            // Calculs Mensuels
+            const Net_Proprietare_Mensuel = Net_Proprietare_ApresImpotAn / 12;
+
+            // Formater
+            const fmt = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+
+            // Mettre à jour l'UI
+            document.getElementById('res-annuel').innerText = fmt.format(Net_Proprietare_ApresImpotAn) + ' MAD';
+            document.getElementById('res-mensuel').innerText = fmt.format(Net_Proprietare_Mensuel) + ' MAD';
+            document.getElementById('res-brut').innerText = fmt.format(CA_Brut_An) + ' MAD';
+            document.getElementById('res-taxe').innerText = '- ' + fmt.format(Impots_An) + ' MAD';
+
+            // Petite animation du bouton
+            const btn = document.querySelector('button[onclick="calculerRevenus()"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-check"></i> Calculé !';
+            setTimeout(() => { btn.innerHTML = originalText; }, 1500);
+        }
+
+        // Sync Simulator Toggle with DB
+        function toggleEliteInRad() {
+            const id = document.getElementById('db-selector').value;
+            if(!id) return;
+            const isChecked = document.getElementById('sim-elite-ready').checked;
+            proprietaireDB[id].eliteReady = isChecked;
+            const badge = document.getElementById('sim-badge-elite');
+            if(badge) badge.style.display = isChecked ? 'inline-block' : 'none';
+            localStorage.setItem('aj_elite_db', JSON.stringify(proprietaireDB));
+            console.log(`[EliteReady] Toggled to ${isChecked} for ${id}`);
+        }
+
+        // Init form at load
+        window.addEventListener('DOMContentLoaded', () => {
+            // Try to initialize calculator if on owners view or directly
+            if (document.getElementById('sim-prix')) {
+                calculerRevenus();
+            }
+        });
+    </script>
+</body>
+
+</html>

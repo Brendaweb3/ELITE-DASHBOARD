@@ -1,0 +1,42 @@
+{
+  "currency_modes": ["EUR", "MAD"],
+  "exchange_rate_eur_mad": 10.8,
+  "service_tiers": {
+    "Setup_Audit": {
+      "name": "Audit Diagnostic Flash",
+      "price": {
+        "eur": 250,
+        "mad": 2700
+      },
+      "margin_pct": 80,
+      "description": "Analyse complète + Mise en place matrice novice pour la propriété."
+    },
+    "Full_Management": {
+      "name": "Gestion Omnicanale 2.0",
+      "commission_pct": 20,
+      "base": "Monthly Gross Revenue",
+      "description": "Gestion des 5 plateformes + Inbox unifiée + Ménage."
+    },
+    "SEO_Boost": {
+      "name": "Pack Visibilité IA",
+      "price": {
+        "eur": 450,
+        "mad": 4850
+      },
+      "description": "Photos HDR + Copie d'annonce par IA + Boost SEO Booking/Airbnb."
+    }
+  },
+  "operational_costs_est_per_audit": {
+    "novice_agent_mad": 150,
+    "platform_saas_eur": 5,
+    "marketing_mad": 200
+  },
+  "revenue_projections_monday": {
+    "target_4_audits": {
+      "gross_eur": 1000,
+      "gross_mad": 10800,
+      "est_net_maroc_mad": 8500,
+      "est_net_france_eur": 800
+    }
+  }
+}

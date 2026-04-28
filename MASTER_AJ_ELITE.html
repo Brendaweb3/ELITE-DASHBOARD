@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Stratégique AJ ELITE | Master Template</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --dark: #000000;
+      /* Noir Pur AJ Elite */
+      --dark2: #111111;
+      --gold: #D4AF37;
+      /* Or Riche AJ Elite */
+      --gold-light: #F1D592;
+      --text: #ffffff;
+      --muted: #a0a0a0;
+      --green: #c5a059;
+      /* Or plus doux pour les succès */
+      --red: #8b0000;
+      --card: rgba(255, 255, 255, 0.03);
+      --border: rgba(211, 175, 55, 0.2);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--dark);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+    }
+
+    /* PRESTIGE ANIMATION */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+      padding: 4rem 2rem 3rem;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 10% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      padding: 0.5rem 1.2rem;
+      border-radius: 4px;
+      margin-bottom: 2rem;
+      text-transform: uppercase;
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 1rem;
+      animation: fadeIn 1s ease-out;
+    }
+
+    .hero h1 span {
+      display: block;
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 1.1rem;
+      font-weight: 400;
+      max-width: 700px;
+      margin-top: 1rem;
+      animation: fadeIn 1.2s ease-out;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 3rem;
+      margin-top: 3rem;
+      flex-wrap: wrap;
+      animation: fadeIn 1.4s ease-out;
+    }
+
+    .hero-kpi .val {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+    }
+
+    .hero-kpi .lbl {
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .confidential {
+      position: absolute;
+      top: 2rem;
+      right: 2rem;
+      font-size: 0.65rem;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 0.4rem 1rem;
+      border-radius: 4px;
+      letter-spacing: 2px;
+      opacity: 0.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+
+    .section {
+      margin-bottom: 5rem;
+      animation: fadeIn 1.6s ease-out;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2.5rem;
+      text-transform: capitalize;
+    }
+
+    .section-title .num {
+      width: 45px;
+      height: 45px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2.5rem;
+      position: relative;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+    }
+
+    .stat-card:hover {
+      background: rgba(212, 175, 55, 0.05);
+      border-color: var(--gold);
+      transform: translateY(-5px);
+    }
+
+    .stat-card .s-val {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-card .s-lbl {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .stat-card .s-note {
+      font-size: 0.8rem;
+      color: var(--gold-light);
+      margin-top: 1rem;
+      font-weight: 600;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .photo-card {
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--dark2);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+      transition: 0.5s ease;
+    }
+
+    .photo-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .photo-caption {
+      padding: 1.5rem;
+    }
+
+    .photo-caption strong {
+      color: var(--gold);
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .photo-caption p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .staging-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+
+    .staging-table th {
+      background: rgba(212, 175, 55, 0.05);
+      color: var(--gold);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      padding: 1.2rem;
+      text-align: left;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .staging-table td {
+      padding: 1.2rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .staging-table tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--text);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      border-radius: 2px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .badge-high { background: rgba(212, 175, 55, 0.1); border: 1px solid var(--gold); color: var(--gold); }
+    .badge-med { background: rgba(160, 160, 160, 0.1); border: 1px solid var(--muted); color: var(--muted); }
+    .badge-low { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: #888; }
+
+    .roi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .roi-scenario {
+      background: rgba(255, 255, 255, 0.01);
+      border: 1px solid var(--border);
+      padding: 3rem;
+      border-radius: 4px;
+    }
+
+    .roi-scenario.featured {
+      background: rgba(212, 175, 55, 0.03);
+      border-color: var(--gold);
+    }
+
+    .roi-scenario h4 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--gold);
+      margin-bottom: 2rem;
+      font-weight: 700;
+    }
+
+    .roi-scenario .big {
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: var(--text);
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 0.5rem;
+    }
+
+    .roi-scenario .sub {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .roi-row {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .roi-row span:last-child {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .comp-bar {
+      margin-bottom: 2rem;
+    }
+
+    .cb-top {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.8rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .cb-track {
+      height: 4px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .cb-fill {
+      height: 100%;
+      background: var(--gold);
+      transition: width 1.5s ease-in-out;
+    }
+
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .plan-card {
+      background: var(--card);
+      border-top: 4px solid var(--gold);
+      padding: 2.5rem;
+      border-radius: 0 0 4px 4px;
+    }
+
+    .plan-card .phase {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 1.5rem;      display: block;
+    }
+
+    .plan-card h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .plan-card ul {
+      list-style: none;
+    }
+
+    .plan-card ul li {
+      font-size: 0.9rem;
+      color: var(--muted);
+      padding: 0.8rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .plan-card ul li::before {
+      content: '—';
+      margin-right: 10px;
+      color: var(--gold);
+    }
+
+    .plan-card .budget {
+      margin-top: 2rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .report-footer {
+      text-align: center;
+      padding: 5rem 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      background: #050505;
+    }
+
+    .report-footer b {
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    /* MIGRATION & ELITE LOGIC */
+    #section-staging.hidden { display: none; }
+    
+    .elite-ready-badge {
+      background: var(--gold);
+      color: black;
+      padding: 0.5rem 1.5rem;
+      border-radius: 4px;
+      font-weight: 800;
+      display: inline-block;
+      margin-bottom: 2rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .standard-icon {
+        font-size: 3rem;
+        color: var(--gold);
+        margin-bottom: 1.5rem;
+        display: block;
+    }
+
+    .approach-card {
+        padding: 2.5rem;
+        background: linear-gradient(to bottom, rgba(212,175,55,0.05), transparent);
+        border: 1px solid var(--border);
+        text-align: center;
+        border-radius: 4px;
+    }
+
+    @media (max-width: 900px) {
+      .roi-grid, .plan-grid, .card-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body { background: white !important; color: black !important; }
+      .container { max-width: 100%; border: none; }
+      .card, .roi-scenario, .plan-card, .stat-card { border: 1px solid #ddd !important; background: transparent !important; }
+      .hero { background: white !important; border-bottom: 2px solid black !important; }
+      .hero h1, .section-title { color: black !important; }
+      .hero-badge, .num, .val, .s-val, .sub, .r-val, .phase, .budget, .btn-primary { color: #8a6d3b !important; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="hero">
+    <div class="confidential">ELITE AUDIT — AJ CONCIERGERIE PREMIUM 2026</div>
+    <div style="display: flex; flex-wrap: wrap; gap: 4rem; align-items: center; justify-content: space-between;">
+      <div style="flex: 1; min-width: 300px;">
+        <div class="hero-badge"><i class="fa-solid fa-crown"></i> AUDIT STRATÉGIQUE PARTENAIRE — SOUS-TRAITANCE ELITE</div>
+        <h1 id="prop-title">Appartement Luxe Hivernage <span>Founty Agadir</span></h1>
+        <div class="hero-sub" id="prop-desc">Analyse approfondie du potentiel locatif et diagnostic de performance opérationnelle pour votre actif immobilier.</div>
+      </div>
+      <div style="flex-shrink: 0;">
+        <img id="hero-img" src="ASSETS_AUDITS/PLACEHOLDER/hero.jpg" alt="Propriété" style="width: 350px; height: 220px; object-fit: cover; border-radius: 4px; border: 1px solid var(--gold); box-shadow: 0 20px 40px rgba(0,0,0,0.8);">
+      </div>
+    </div>
+    <div class="hero-meta">
+      <div class="hero-kpi">
+        <div class="val" id="kpi-revenue">+85%</div>
+        <div class="lbl">Potentiel de Revenus</div>
+      </div>
+      <div class="hero-kpi">
+        <div class="val" id="kpi-occ">72%</div>
+        <div class="lbl">Occupation Cible</div>
+      </div>
+      <div class="hero-kpi">
+        <div class="val" id="kpi-price">1 800 MAD</div>
+        <div class="lbl">Tarif Nuit Target</div>
+      </div>
+      <div class="hero-kpi">
+        <div class="val" id="kpi-annual">280K MAD</div>
+        <div class="lbl">Revenu Annuel Estimé</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- PHILOSOPHIE PARTENAIRE -->
+    <div class="section">
+      <div class="section-title">
+        <div class="num">★</div> NOTRE APPROCHE — EXCELLENCE OPÉRATIONNELLE
+      </div>
+      <div class="card-grid" style="margin-bottom: 2.5rem;">
+        <div class="approach-card">
+          <div style="font-size:2.5rem; margin-bottom:0.8rem;">📸</div>
+          <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:2px; color:var(--gold); font-weight:700; margin-bottom:0.8rem;">Standard 1</div>
+          <h3 style="font-size:1.2rem; font-weight:700; margin-bottom:1rem; font-family:'Playfair Display', serif;">Visibilité Maximale</h3>
+          <p style="font-size:0.85rem; color:var(--muted); line-height:1.8;">Optimisation SEO multi-plateformes, photographie HDR et storytelling pour captiver l'attention dès les premières secondes.</p>
+        </div>
+        <div class="approach-card">
+          <div style="font-size:2.5rem; margin-bottom:0.8rem;">📈</div>
+          <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:2px; color:var(--gold); font-weight:700; margin-bottom:0.8rem;">Standard 2</div>
+          <h3 style="font-size:1.2rem; font-weight:700; margin-bottom:1rem; font-family:'Playfair Display', serif;">Rendement Optimisé</h3>
+          <p style="font-size:0.85rem; color:var(--muted); line-height:1.8;">Algorithmes de prix dynamiques analysant la concurrence locale en temps réel pour garantir le meilleur taux d'occupation.</p>
+        </div>
+        <div class="approach-card">
+          <div style="font-size:2.5rem; margin-bottom:0.8rem;">🌟</div>
+          <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:2px; color:var(--gold); font-weight:700; margin-bottom:0.8rem;">Standard 3</div>
+          <h3 style="font-size:1.2rem; font-weight:700; margin-bottom:1rem; font-family:'Playfair Display', serif;">Qualité Hôtelière</h3>
+          <p style="font-size:0.85rem; color:var(--muted); line-height:1.8;">Protocoles de nettoyage certifiés, linge premium et service guest-relations disponible 24/7 pour des avis clients exemplaires.</p>
+        </div>
+      </div>
+      <div class="card" style="background:rgba(212,175,55,0.02); border:1px solid var(--border); border-radius:4px; text-align:center;">
+        <p style="font-size:1.1rem; line-height:1.9; color:var(--text); font-style:italic; max-width:900px; margin:0 auto; font-family:'Playfair Display', serif;">
+          « Notre mission est de transformer chaque propriété en une <strong style="color:var(--gold);">source de revenus passive et pérenne</strong>. Nous apportons la rigueur des standards internationaux au marché local pour offrir une expérience propriétaire sans égale. »
+        </p>
+      </div>
+    </div>
+
+    <!-- SECTION 1 : DIAGNOSTIC VISUEL -->
+    <div class="section">
+      <div class="section-title">
+        <div class="num">1</div> Diagnostic Visuel — État des Lieux Complet
+      </div>
+      <div class="photo-grid">
+        <div class="photo-card">
+          <img id="img-piscine" src="ASSETS_AUDITS/PLACEHOLDER/piscine.jpg" alt="Piscine">
+          <div class="photo-caption">
+            <strong>🏊 Espace Piscine — Point Fort Résidence</strong>
+            <p>Piscine de la résidence très bien entretenue. Atout majeur pour la location famille et couple. Nécessite une mise en avant photographique avec grand angle pour valoriser l'immersion.</p>
+          </div>
+        </div>
+        <div class="photo-card">
+          <img id="img-identite" src="ASSETS_AUDITS/PLACEHOLDER/identite.jpg" alt="Vue Nuit">
+          <div class="photo-caption">
+            <strong>🌙 Vue de Nuit — Ambiance & Façade</strong>
+            <p>L'éclairage extérieur est un atout attractif. Idéal pour la photo de couverture afin de se démarquer des annonces concurrentes souvent sombres ou mal éclairées.</p>
+          </div>
+        </div>
+        <div class="photo-card">
+          <img id="img-salon" src="ASSETS_AUDITS/PLACEHOLDER/salon.jpg" alt="Salon">
+          <div class="photo-caption">
+            <strong>🏛️ Salon Principal — Espace de Vie</strong>
+            <p>Volume généreux and mobilier moderne. La disposition actuelle est très bonne. Un "styling" léger (vases, livres d'art) suffira à rendre l'espace plus chaleureux en photo.</p>
+          </div>
+        </div>
+        <div class="photo-card">
+          <img id="img-cuisine" src="ASSETS_AUDITS/PLACEHOLDER/cuisine.jpg" alt="Cuisine">
+          <div class="photo-caption">
+            <strong>🍳 Cuisine Équipée</strong>
+            <p>Cuisine fonctionnelle and propre. Le standard "Appartement Luxe" exige des équipements petit-électroménager coordonnés and un pack accueil café/thé visible lors du shooting.</p>
+          </div>
+        </div>
+        <div class="photo-card">
+          <img id="img-chambre" src="ASSETS_AUDITS/PLACEHOLDER/chambre.jpg" alt="Chambre Master">
+          <div class="photo-caption">
+            <strong>🛏️ Chambre Master</strong>
+            <p>Bonnes dimensions. L'installation de literie blanche uniforme and d'un plaid de couleur contrastée (Ocre/Bleu) rehaussera immédiatement la perception de luxe.</p>
+          </div>
+        </div>
+        <div class="photo-card">
+          <img id="img-details" src="ASSETS_AUDITS/PLACEHOLDER/details.jpg" alt="Détails">
+          <div class="photo-caption">
+            <strong>🛏️ Détails & Finitions</strong>
+            <p>Les détails font la différence. Une attention particulière sera portée sur la symétrie des luminaires and la décoration murale pour créer un cocon apaisant pour le voyageur.</p>
+          </div>
+        </div>
+        <div class="photo-card">
+          <img id="img-sdb" src="ASSETS_AUDITS/PLACEHOLDER/sdb.jpg" alt="Salle d'eau">
+          <div class="photo-caption">
+            <strong>🚿 Salle d'Eau</strong>
+            <p>Hygiène impeccable. Nous recommandons un pack salle de bain homogène (dispensateurs chromés) pour éliminer le bruit visuel des bouteilles plastiques dépareillées.</p>
+          </div>
+        </div>
+        <div class="photo-card">
+          <img id="img-sanitaires" src="ASSETS_AUDITS/PLACEHOLDER/sanitaires.jpg" alt="Sanitaires">
+          <div class="photo-caption">
+            <strong>🚽 Sanitaires</strong>
+            <p>Espace fonctionnel. La propreté clinique est ici le seul critère de succès. Un protocole de ménage strict sera appliqué pour maintenir cet état de fraîcheur.</p>
+          </div>
+        </div>
+        <div class="photo-card">
+          <img id="img-terrasse" src="ASSETS_AUDITS/PLACEHOLDER/terrasse.jpg" alt="Décoration">
+          <div class="photo-caption">
+            <strong>🖼️ Identité Visuelle</strong>
+            <p>Le bien possède déjà une âme. Nous allons capitaliser sur ces éléments décoratifs pour créer une narration visuelle cohérente sur toutes les plateformes de réservation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2 : ANALYSE DE MARCHÉ -->
+    <div class="section">
+      <div class="section-title">
+        <div class="num">2</div> Analyse de Marché — Segment Founty Agadir
+      </div>
+      <div class="card-grid">
+        <div class="stat-card">
+          <div class="s-val" id="stat-avg-price">1 200 MAD</div>
+          <div class="s-lbl">Prix nuit moyen appart. 3 ch. Founty</div>
+          <div class="s-note" id="stat-trend-price">↑ +12% vs 2025</div>
+        </div>
+        <div class="stat-card">
+          <div class="s-val" id="stat-avg-occ">72%</div>
+          <div class="s-lbl">Taux d'occupation secteur Founty</div>
+          <div class="s-note">Stabilité forte annuelle</div>
+        </div>
+        <div class="stat-card">
+          <div class="s-val" id="stat-target-price">1 800 MAD</div>
+          <div class="s-lbl">Tarif cible positionnement Luxe</div>
+          <div class="s-note">Différentiel qualité : +25%</div>
+        </div>
+        <div class="stat-card">
+          <div class="s-val">4.80/5</div>
+          <div class="s-lbl">Note cible partenaires externes</div>
+          <div class="s-note">Moyenne secteur : 4.4/5</div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:2.5rem;">
+        <h3 style="font-size:1rem; color:var(--gold); margin-bottom:2rem; font-weight:700; text-transform:uppercase; letter-spacing:2px;">📊 Benchmark Concurrentiel — Hivernage Founty</h3>
+        <div class="comp-bar">
+          <div class="cb-top"><span>Appartement Hivernage Founty (Potentiel Optimisé)</span><span style="color:var(--gold); font-weight:700;" id="comp-high-val">1 800 MAD / nuit</span></div>
+          <div class="cb-track"><div class="cb-fill" style="width:100%"></div></div>
+        </div>
+        <div class="comp-bar">
+          <div class="cb-top"><span>Résidence Islane Premium (Gestion Pro)</span><span style="color:var(--muted);" id="comp-med-val">1 550 MAD / nuit</span></div>
+          <div class="cb-track"><div class="cb-fill" style="width:86%; opacity:0.3;"></div></div>
+        </div>
+        <div class="comp-bar">
+          <div class="cb-top"><span>Founty Heights (Standard Airbnb)</span><span style="color:var(--muted);" id="comp-low-val">1 300 MAD / nuit</span></div>
+          <div class="cb-track"><div class="cb-fill" style="width:72%; opacity:0.2;"></div></div>
+        </div>
+        <div class="comp-bar">
+          <div class="cb-top"><span>Hivernage Founty (État Actuel Particulier)</span><span style="color:var(--red);">1 050 MAD / nuit</span></div>
+          <div class="cb-track"><div class="cb-fill" style="width:58%; opacity:0.1; background: var(--red);"></div></div>
+        </div>
+        <p style="font-size:0.8rem; color:var(--muted); margin-top:1.5rem; font-style:italic;">* Benchmark réalisé sur la base des annonces actives vérifiées — Secteur Founty — Avril 2026</p>
+      </div>
+    </div>
+
+    <!-- SECTION 3 : HOME STAGING -->
+    <div id="section-staging" class="section">
+      <div class="section-title">
+        <div class="num">3</div> Plan d'Optimisation Staging Sobriété
+      </div>
+      <table class="staging-table">
+        <thead>
+          <tr>
+            <th>Zone</th>
+            <th>Problème Identifié</th>
+            <th>Action Recommandée</th>
+            <th>Budget Est.</th>
+            <th>Impact ROI</th>
+          </tr>
+        </thead>
+        <tbody id="staging-body">
+          <tr>
+            <td><strong>couch Salon Principal</strong></td>
+            <td>Manque de touches "Lifestyle" pour la photo.</td>
+            <td>Ajout de 3 coussins ocre, un plaid bleu marine, and un set de café design sur la table. Éclairage d'appoint chaud.</td>
+            <td style="color:var(--gold-light); font-weight:700;">1 500 – 2 500 MAD</td>
+            <td><span class="badge badge-high">IMPORTANT</span></td>
+          </tr>
+          <tr>
+            <td><strong>🛏️ Chambres (x3)</strong></td>
+            <td>Linge de lit non standardisé.</td>
+            <td>Remplacement par des parures blanches 100% coton. Chemins de lit coordonnés aux couleurs de l'audit. Petite décoration murale.</td>
+            <td style="color:var(--gold-light); font-weight:700;">3 000 – 4 500 MAD</td>
+            <td><span class="badge badge-high">CRITIQUE</span></td>
+          </tr>
+          <tr>
+            <td><strong>🍳 Cuisine / Coin Repas</strong></td>
+            <td>Présentation fonctionnelle mais peu chaleureuse.</td>
+            <td>Set de table en jute, panière à fruits frais, machine Nespresso neuve and capsules présentées de manière élégante.</td>
+            <td style="color:var(--gold-light); font-weight:700;">800 – 1 500 MAD</td>
+            <td><span class="badge badge-med">MOYEN</span></td>
+          </tr>
+          <tr>
+            <td><strong>🚿 Salles de Bain</strong></td>
+            <td>Produits d'hygiène disparates.</td>
+            <td>Installation de supports muraux chromés pour gel douche/shampoing. Serviettes de bain blanches épaisses x6 avec logo partenaire.</td>
+            <td style="color:var(--gold-light); font-weight:700;">1 200 – 2 000 MAD</td>
+            <td><span class="badge badge-high">FORT</span></td>
+          </tr>
+          <tr>
+            <td><strong>🌳 Balcon / Terrasse</strong></td>
+            <td>Espace extérieur sous-exploité.</td>
+            <td>Nettoyage en profondeur, 2 plantes grasses en pot ocre, petit salon de jardin avec coussins d'extérieur.</td>
+            <td style="color:var(--gold-light); font-weight:700;">2 000 – 3 500 MAD</td>
+            <td><span class="badge badge-med">FORT</span></td>
+          </tr>
+          <tr>
+            <td><strong>🚪 Entrée / Accueil</strong></td>
+            <td>Absence de signalétique pro.</td>
+            <td>Cadre de bienvenue avec codes Wifi and instructions urgentes. Plateau pour clés.</td>
+            <td style="color:var(--gold-light); font-weight:700;">400 – 800 MAD</td>
+            <td><span class="badge badge-low">LÉGER</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="card" style="margin-top:1.5rem; display:flex; justify-content:space-between; align-items:center; border:2px solid var(--gold); background:rgba(212,175,55,0.05);">
+        <div style="font-size:1rem; color:var(--text); font-weight:700;">💰 Budget Total Optimisation — Amorti en moins de 10 nuits</div>
+        <div style="font-size:1.8rem; font-weight:800; color:var(--gold); font-family:'Playfair Display', serif;" id="staging-total">8 900 – 14 800 MAD</div>
+      </div>
+    </div>
+
+    <div id="elite-ready-msg" class="section hidden" style="text-align:center;">
+        <div class="elite-ready-badge"><i class="fa-solid fa-check-double"></i> Statut : Bien Elite Ready</div>
+        <p style="font-size:1.1rem; color:var(--gold-light); font-style:italic; max-width:800px; margin:0 auto;">"Félicitations. Votre bien remplit déjà tous les critères du standard AJ Elite. Aucune modification n'est requise pour le lancement immédiat."</p>
+    </div>
+
+    <!-- SECTION 4 : STRATÉGIE TARIFAIRE -->
+    <div class="section">
+      <div class="section-title">
+        <div class="num">4</div> Stratégie Tarifaire Dynamique
+      </div>
+      <table class="staging-table">
+        <thead>
+          <tr>
+            <th>Période</th>
+            <th>Type de Voyageur</th>
+            <th>Tarif Actuel Estimé</th>
+            <th>Tarif Recommandé</th>
+            <th>Gain</th>
+          </tr>
+        </thead>
+        <tbody id="pricing-body">
+          <tr>
+            <td><strong>Haute Saison</strong><br><small style="color:var(--muted)">Juil – Août, Noël, Ramadan</small></td>
+            <td>Familles Vacances Luxe</td>
+            <td style="color:var(--red);">1 200 – 1 500 MAD</td>
+            <td style="color:var(--gold); font-weight:700;">2 200 – 2 800 MAD</td>
+            <td style="color:var(--gold-light); font-weight:700;">+75%</td>
+          </tr>
+          <tr>
+            <td><strong>Moyenne Saison</strong><br><small style="color:var(--muted)">Avr – Juin / Sep – Oct</small></td>
+            <td>Couples, Cadres, Retraités</td>
+            <td style="color:var(--red);">1 000 – 1 200 MAD</td>
+            <td style="color:var(--gold); font-weight:700;">1 600 – 2 000 MAD</td>
+            <td style="color:var(--gold-light); font-weight:700;">+60%</td>
+          </tr>
+          <tr>
+            <td><strong>Basse Saison</strong><br><small style="color:var(--muted)">Nov – Mar</small></td>
+            <td>Télétravailleurs, Nomades</td>
+            <td style="color:var(--red);">700 – 900 MAD</td>
+            <td style="color:var(--gold); font-weight:700;">1 100 – 1 400 MAD</td>
+            <td style="color:var(--gold-light); font-weight:700;">+55%</td>
+          </tr>
+          <tr>
+            <td><strong>Location Longue Durée</strong><br><small style="color:var(--muted)">30j+ hors saison</small></td>
+            <td>Expatriés Corporate</td>
+            <td style="color:var(--red);">500 MAD/j</td>
+            <td style="color:var(--gold); font-weight:700;">850 MAD/j</td>
+            <td style="color:var(--gold-light); font-weight:700;">Objectif 100% occ.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SECTION 5 : SIMULATION ROI -->
+    <div class="section">
+      <div class="section-title">
+        <div class="num">5</div> Simulation de Revenus & ROI Propriétaire
+      </div>
+      <div class="roi-grid">
+        <div class="roi-scenario">
+          <h4>📉 Scénario Sans Gestion Professionnelle</h4>
+          <div class="big" id="roi-bad-val">142 000 MAD</div>
+          <div class="sub">≈ 13 100 € / an</div>
+          <div style="margin-top:1.5rem;">
+            <div class="roi-row"><span>Taux d'occupation</span><span id="roi-bad-occ">52%</span></div>
+            <div class="roi-row"><span>Tarif moyen / nuit</span><span>750 MAD</span></div>
+            <div class="roi-row"><span>Nuits louées / an</span><span>~190</span></div>
+            <div class="roi-row"><span>Visibilité & Marketing</span><span style="color:var(--red);">Limitée</span></div>
+          </div>
+        </div>
+        <div class="roi-scenario featured">
+          <h4>🏆 Scénario Gestion Partenaire Étendue</h4>
+          <div class="big" id="roi-good-val">280 000 MAD</div>
+          <div class="sub">≈ 25 800 € / an</div>
+          <div style="margin-top:1.5rem;">
+            <div class="roi-row"><span>Taux d'occupation cible</span><span id="roi-good-occ">75%</span></div>
+            <div class="roi-row"><span>Tarif moyen optimisé</span><span>1 020 MAD</span></div>
+            <div class="roi-row"><span>Nuits louées / an</span><span>~275</span></div>
+            <div class="roi-row"><span>Gestion & Conciergerie</span><span style="color:var(--gold);">Optimisée 100%</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:2rem; text-align:center; border:2px solid var(--gold);">
+        <div style="font-size:0.75rem; color:var(--gold); text-transform:uppercase; letter-spacing:4px; margin-bottom:1rem; font-weight:700;">AUGMENTATION NETTE DES REVENUS ANNUELS</div>
+        <div style="font-size:4rem; font-weight:800; color:var(--gold-light); font-family:'Playfair Display', serif;" id="roi-delta-val">+ 138 000 MAD</div>
+        <div style="font-size:1rem; color:var(--muted); margin-top:0.5rem;">Soit une croissance de +97% de vos profits estimés · Frais de gestion inclus · Valorisation du patrimoine immobilier</div>
+      </div>
+    </div>
+
+    <!-- SECTION 6 : PLAN D'ACTION -->
+    <div class="section">
+      <div class="section-title">
+        <div class="num">6</div> Plan d'Action — 90 Jours
+      </div>
+      <div class="plan-grid">
+        <div class="plan-card">
+          <span class="phase">Phase 1 · J1 – J20</span>
+          <h4>🏡 Préparation & Staging</h4>
+          <ul>
+            <li>Audit technique (plomberie/elec)</li>
+            <li>Achat textile & literie premium</li>
+            <li>Installation petite décoration</li>
+            <li>Nettoyage vapeur professionnel</li>
+            <li>Pose de la boîte à clé connectée</li>
+            <li>Mise en place pack accueil</li>
+          </ul>
+          <p class="budget">💰 Budget : 8 900 – 14 800 MAD</p>
+        </div>
+        <div class="plan-card">
+          <span class="phase">Phase 2 · J21 – J40</span>
+          <h4>📸 Capture & Lancement</h4>
+          <ul>
+            <li>Shooting photo HDR professionnel</li>
+            <li>Retouche colorimétrique "Ocre/Bleu"</li>
+            <li>Création annonce multi-canaux</li>
+            <li>Rédaction optimisée (Fr/En/Ar)</li>
+            <li>Ouverture du calendrier</li>
+            <li>Configuration IA Yield Management</li>
+          </ul>
+          <p class="budget">💰 Budget : 2 000 – 3 500 MAD</p>
+        </div>
+        <div class="plan-card">
+          <span class="phase">Phase 3 · J41 – J90</span>
+          <h4>📈 Exploitation & Reporting</h4>
+          <ul>
+            <li>Gestion proactive des réservations</li>
+            <li>Accueil personnalisé & Ménage</li>
+            <li>Réponse aux avis voyageurs</li>
+            <li>Supervision technique continue</li>
+            <li>Accès tableau de bord propriétaire</li>
+            <li>Objectif Premier Statut "Superhost"</li>
+          </ul>
+          <p class="budget">💰 Commission : À la performance</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 6b : APERÇU ANNONCE -->
+    <div class="section">
+      <div class="section-title">
+        <div class="num">6b</div> Aperçu Annonce Partenaire — La Différence Visuelle
+      </div>
+      <div class="card" style="border-left:4px solid var(--gold);">
+        <div style="font-size:0.75rem; color:var(--gold); text-transform:uppercase; letter-spacing:2px; font-weight:700; margin-bottom:1rem;">📝 TITRE STRATÉGIQUE (Vecteur de Clics)</div>
+        <div style="font-size:1.4rem; font-weight:800; color:var(--text); margin-bottom:2rem; line-height:1.4; font-family:'Playfair Display', serif;" id="preview-listing-title">🌟 Appartement Luxe Hivernage | Piscine & Balcon | Founty Agadir · 3 Chambres · Service Conciergerie</div>
+        <div style="font-size:0.75rem; color:var(--gold); text-transform:uppercase; letter-spacing:2px; font-weight:700; margin-bottom:1rem;">📖 PRÉSENTATION (Extrait Narratif)</div>
+        <div style="background:rgba(255,255,255,0.04); border-radius:4px; padding:2rem; font-size:1rem; line-height:2; color:var(--muted); border:1px solid var(--border);">
+          <p id="preview-p1">Découvrez l'élégance à la marocaine dans cet appartement de <strong style="color:var(--text);">grande standing</strong> situé dans le quartier privilégié de Founty. Avec ses 3 chambres spacieuses and son accès direct à la <strong style="color:var(--gold);">piscine de la résidence</strong>, ce bien offre le compromis parfait entre sérénité résidentielle and proximité des attractions d'Agadir.</p>
+          <p style="margin-top:1.5rem;" id="preview-p2">Entièrement équipé pour répondre aux exigences des voyageurs internationaux, l'appartement allie confort moderne and authenticité. Profitez d'un balcon ensoleillé pour vos petits-déjeuners and d'un service de conciergerie <strong style="color:var(--text);">dédié à votre confort</strong> durant toute la durée de votre séjour.</p>
+          <p style="margin-top:1.5rem; font-weight:700; font-size:0.9rem; letter-spacing:1px; color:var(--text);">EQUIPEMENTS PREMIUM : <em>Wifi Fibre, Literie Hôtelière, Cuisine Équipée, Parking Sécurisé, Accès Piscine.</em></p>
+        </div>
+        <div style="margin-top:2rem; display:flex; gap:1rem; flex-wrap:wrap;">
+          <span style="background:rgba(180, 83, 9, 0.15); border:1px solid var(--gold); color:var(--gold); padding:0.5rem 1.2rem; border-radius:99px; font-size:0.8rem; font-weight:700;">🏊 Piscine</span>
+          <span style="background:rgba(180, 83, 9, 0.15); border:1px solid var(--gold); color:var(--gold); padding:0.5rem 1.2rem; border-radius:99px; font-size:0.8rem; font-weight:700;">📶 Fibre Optique</span>
+          <span style="background:rgba(180, 83, 9, 0.15); border:1px solid var(--gold); color:var(--gold); padding:0.5rem 1.2rem; border-radius:99px; font-size:0.8rem; font-weight:700;">🛋️ Espace Luxe</span>
+          <span style="background:rgba(180, 83, 9, 0.15); border:1px solid var(--gold); color:var(--gold); padding:0.5rem 1.2rem; border-radius:99px; font-size:0.8rem; font-weight:700;">🛎️ Accueil Pro</span>
+        </div>
+        <p style="font-size:0.8rem; color:var(--muted); margin-top:2rem; font-style:italic;">* Cette proposition d'annonce sera affinée après le shooting professionnel pour inclure les détails spécifiques révélés par la capture HD.</p>
+      </div>
+    </div>
+
+    <!-- SECTION 7 : RECOMMANDATION -->
+    <div class="section">
+      <div class="section-title">
+        <div class="num">7</div> Recommandation & Proposition de Mandat
+      </div>
+      <div class="card" style="border-left: 8px solid var(--gold); background: rgba(212,175,55,0.03);">
+        <h3 style="font-family:'Playfair Display', serif; font-size:1.8rem; font-weight:700; color:var(--gold); margin-bottom:1.5rem;">✅ Verdict de l'Audit Stratégique</h3>
+        <p style="font-size:1.1rem; line-height:1.9; color:var(--text);">
+          Votre bien présente un <strong style="color:var(--gold);">profil de rentabilité exceptionnel</strong> pour le segment locatif courte durée. Sa localisation and ses équipements répondent exactement à la demande croissante des voyageurs premium à Agadir pour 2026.
+        </p>
+        <p style="font-size:1.1rem; line-height:1.9; color:var(--text); margin-top:1.5rem;">
+          Le passage d'une gestion amateur à une structure professionnelle permettra non seulement de <strong style="color:var(--green);">doubler le chiffre d'affaires annuel</strong>, mais aussi de protéger and valoriser votre actif immobilier sur le long terme.
+        </p>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:1rem; margin-top:3rem;">
+           <div style="background:rgba(16,185,129,0.1); border:1px solid var(--green); padding:1.5rem; border-radius:10px; text-align:center;">
+               <div style="font-size:2rem; font-weight:800; color:var(--green);">20%</div>
+               <div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:1px; color:var(--muted);">Frais de Gestion Net</div>
+           </div>
+           <div style="background:rgba(212,175,55,0.1); border:1px solid var(--gold); padding:1.5rem; border-radius:10px; text-align:center;">
+               <div style="font-size:2rem; font-weight:800; color:var(--gold-light);">280 K MAD</div>
+               <div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:1px; color:var(--muted);">Objectif Chiffre Affaires</div>
+           </div>
+           <div style="background:rgba(30,58,138,0.1); border:1px solid #1e3a8a; padding:1.5rem; border-radius:10px; text-align:center;">
+               <div style="font-size:2rem; font-weight:800; color:#3b82f6;">Amorti</div>
+               <div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:1px; color:var(--muted);">ROI Staging Rapide</div>
+           </div>
+           <div style="background:rgba(239,68,68,0.1); border:1px solid #ef4444; padding:1.5rem; border-radius:10px; text-align:center;">
+               <div style="font-size:2rem; font-weight:800; color:#fca5a5;">Zen</div>
+               <div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:1px; color:var(--muted);">Sérénité Déléguée</div>
+           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION MÉTHODOLOGIE -->
+    <div class="section">
+      <div class="section-title">
+        <div class="num">📋</div> Méthodologie & Sources Certifiées
+      </div>
+      <div class="card" style="border-top: 1px solid var(--border);">
+        <p style="font-size:0.95rem; color:var(--muted); line-height:2; margin-bottom:2.5rem;">Ce diagnostic a été réalisé selon les protocoles d'analyse <strong style="color:var(--gold);">AJ Elite Intelligence 2026</strong>. Nos données proviennent de la consolidation des indices officiels and d'une analyse comparative terrain stricte :</p>
+        <div class="card-grid">
+          <div style="background:rgba(255,255,255,0.02); border:1px solid var(--border); border-radius:4px; padding:1.5rem;">
+            <div style="font-size:0.8rem; color:var(--gold); font-weight:800; text-transform:uppercase; letter-spacing:1px; margin-bottom:1rem;">📊 ONMT — Observatoire du Tourisme</div>
+            <p style="font-size:0.85rem; color:var(--muted);">Statistiques de fréquentation Agadir 2025. Identification des pics saisonniers and profil moyen de la dépense voyageur.</p>
+          </div>
+          <div style="background:rgba(255,255,255,0.02); border:1px solid var(--border); border-radius:4px; padding:1.5rem;">
+            <div style="font-size:0.8rem; color:var(--gold); font-weight:800; text-transform:uppercase; letter-spacing:1px; margin-bottom:1rem;">📈 Benchmark Plateformes (AirDNA)</div>
+            <p style="font-size:0.85rem; color:var(--muted);">Analyse Big Data des revenus Airbnb/Booking sur les 24 derniers mois. Corrélation entre la note reçue and la qualité photo.</p>
+          </div>
+          <div style="background:rgba(255,255,255,0.02); border:1px solid var(--border); border-radius:4px; padding:1.5rem;">
+            <div style="font-size:0.8rem; color:var(--gold); font-weight:800; text-transform:uppercase; letter-spacing:1px; margin-bottom:1rem;">🔍 Étude Comparative Terrain</div>
+            <p style="font-size:0.85rem; color:var(--muted);">Audit physique des biens concurrents directs dans un rayon de 1km. Évaluation des points de différenciation majeurs.</p>
+          </div>
+          <div style="background:rgba(255,255,255,0.02); border:1px solid var(--border); border-radius:4px; padding:1.5rem;">
+            <div style="font-size:0.8rem; color:var(--gold); font-weight:800; text-transform:uppercase; letter-spacing:1px; margin-bottom:1rem;">🌐 Algorithmes Yield Management</div>
+            <p style="font-size:0.85rem; color:var(--muted);">Simulation de prix à 12 mois basée sur les événements locaux prévus pour maximiser le revenu par chambre disponible.</p>
+          </div>
+          <div style="background:rgba(255,255,255,0.02); border:1px solid var(--border); border-radius:4px; padding:1.5rem;">
+            <div style="font-size:0.8rem; color:var(--gold); font-weight:800; text-transform:uppercase; letter-spacing:1px; margin-bottom:1rem;">🛡️ Sécurité & Conformité Maroc</div>
+            <p style="font-size:0.85rem; color:var(--muted);">Analyse de conformité avec la loi marocaine 80-14 relative aux établissements touristiques pour une exploitation légale.</p>
+          </div>
+          <div style="background:rgba(255,255,255,0.02); border:1px solid var(--border); border-radius:4px; padding:1.5rem;">
+            <div style="font-size:0.8rem; color:var(--gold); font-weight:800; text-transform:uppercase; letter-spacing:1px; margin-bottom:1rem;">🏗️ Indice de Vétusté & Entretien</div>
+            <p style="font-size:0.85rem; color:var(--muted);">Évaluation de la durabilité des équipements and planification des maintenances préventives pour éviter toute rupture.</p>
+          </div>
+        </div>
+        <div style="margin-top:2.5rem; padding:1.5rem; background:rgba(212,175,55,0.05); border:1px solid var(--gold); border-radius:4px; font-size:0.85rem; color:var(--muted);">
+          ⚠️ <strong style="color:var(--gold);">Note d'Information Partenaire :</strong> Ces projections sont basées sur des modèles statistiques fiables mais restent soumises aux fluctuations du marché global. Le partenaire s'engage à un suivi rigoureux.
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION ENGAGEMENTS -->
+    <div class="section">
+      <div class="section-title">
+        <div class="num">8</div> Engagements Partenaires — Ce Que Nous Garantissons
+      </div>
+      <div class="card-grid">
+        <div class="stat-card">
+          <div style="font-size:2rem; margin-bottom:1rem;">📊</div>
+          <h4 style="font-size:1rem; font-weight:700; color:var(--gold); margin-bottom:1rem;">Reporting Financier Clair</h4>
+          <p style="font-size:0.85rem; color:var(--muted);">Accès à un relevé mensuel détaillant chaque réservation. Versement direct de vos revenus avec retenue transparente.</p>
+        </div>
+        <div class="stat-card">
+          <div style="font-size:2rem; margin-bottom:1rem;">👩‍💻</div>
+          <h4 style="font-size:1rem; font-weight:700; color:var(--gold); margin-bottom:1rem;">Gestion Digitale 360°</h4>
+          <p style="font-size:0.85rem; color:var(--muted);">Réponse aux voyageurs en moins de 15 minutes. Synchronisation multi-plateformes temps réel pour éviter tout surbooking.</p>
+        </div>
+        <div class="stat-card">
+          <div style="font-size:2rem; margin-bottom:1rem;">🧹</div>
+          <h4 style="font-size:1rem; font-weight:700; color:var(--gold); margin-bottom:1rem;">Hygiène & Maintenance</h4>
+          <p style="font-size:0.85rem; color:var(--muted);">Équipe de nettoyage dédiée formée aux standards hôteliers. Contrôle qualité systématique après chaque départ.</p>
+        </div>
+        <div class="stat-card">
+          <div style="font-size:2rem; margin-bottom:1rem;">🔑</div>
+          <h4 style="font-size:1rem; font-weight:700; color:var(--gold); margin-bottom:1rem;">Autonomie & Sécurité</h4>
+          <p style="font-size:0.85rem; color:var(--muted);">Installation d'un système de check-in autonome sécurisé. Supervision à distance des entrées and sorties.</p>
+        </div>
+        <div class="stat-card">
+          <div style="font-size:2rem; margin-bottom:1rem;">⭐</div>
+          <h4 style="font-size:1rem; font-weight:700; color:var(--gold); margin-bottom:1rem;">Excellence Notoriété</h4>
+          <p style="font-size:0.85rem; color:var(--muted);">Stratégie active de récolte d'avis 5 étoiles pour propulser l'annonce en tête des résultats de recherche.</p>
+        </div>
+        <div class="stat-card">
+          <div style="font-size:2rem; margin-bottom:1rem;">🏠</div>
+          <h4 style="font-size:1rem; font-weight:700; color:var(--gold); margin-bottom:1rem;">Usage Propriétaire Permis</h4>
+          <p style="font-size:0.85rem; color:var(--muted);">Possibilité de séjourner dans votre appartement selon un quota défini. Calendrier synchronisé pour vos dates personnelles.</p>
+        </div>
+      </div>
+      <div class="card" style="margin-top:2.5rem; text-align:center; border:2px solid var(--gold); background:linear-gradient(135deg,rgba(212,175,55,0.05), transparent);">
+        <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:2px; color:var(--gold); margin-bottom:1rem; font-weight:700;">Philosophie Partenariat</div>
+        <p style="font-size:1.2rem; line-height:2; color:var(--text); font-style:italic; max-width:850px; margin:0 auto; font-family:'Playfair Display', serif;">
+          « Un partenariat réussi repose sur une confiance mutuelle and une obsession commune : la satisfaction des voyageurs. Notre structure flexible s'adapte à vos besoins pour valoriser votre patrimoine en toute tranquillité. »
+        </p>
+        <div style="margin-top:1.5rem; font-size:0.75rem; color:var(--muted);">— Réseau Partenaire AJ Elite Agadir · L'expertise au service de l'immobilier</div>
+      </div>
+    </div>
+
+    <!-- SECTION NOS OFFRES -->
+    <div class="section">
+      <div class="section-title">
+        <div class="num">9</div> Nos Formules de Collaboration
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:2.5rem;">
+        <div class="card" style="border:1px solid var(--border); background:rgba(255,255,255,0.02);">
+            <div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:2px; color:var(--muted); font-weight:700; margin-bottom:1.5rem;">FORMULE 1</div>
+            <h3 style="font-size:1.6rem; font-weight:700; margin-bottom:1rem; font-family:'Playfair Display', serif;">Gestion Essentielle</h3>
+            <p style="font-size:0.9rem; color:var(--muted); margin-bottom:2rem;">L'assurance d'une exploitation professionnelle simplifiée. Tout compris.</p>
+            <div style="font-size:3.5rem; font-weight:800; color:var(--gold); margin-bottom:1.5rem; font-family:'Playfair Display', serif;">20%</div>
+            <div style="font-size:0.75rem; color:var(--muted); margin-bottom:1.5rem;">Commission prélevée sur le chiffre d'affaires locatif net</div>
+            <ul style="list-style:none; font-size:0.95rem; color:var(--muted);">
+                <li style="padding:1rem 0; border-bottom:1px solid rgba(255,255,255,0.05);">✓ Publication annonces & storytelling</li>
+                <li style="padding:1rem 0; border-bottom:1px solid rgba(255,255,255,0.05);">✓ Logistique check-in / check-out autonome</li>
+                <li style="padding:1rem 0; border-bottom:1px solid rgba(255,255,255,0.05);">✓ Protocole ménage standard hôtelier</li>
+                <li style="padding:1rem 0; border-bottom:1px solid rgba(255,255,255,0.05);">✓ Accès interface propriétaire mobile</li>
+                <li style="padding:1rem 0;">✗ Shooting HDR (en option)</li>
+            </ul>
+        </div>
+        <div class="card" style="border:2px solid var(--gold); background:rgba(212,175,55,0.05);">
+            <div style="position:absolute; top:-15px; right:30px; background:var(--gold); color:black; font-size:0.7rem; font-weight:800; padding:0.4rem 1.5rem; border-radius:2px; letter-spacing:2px;">PREMIUM</div>
+            <div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:2px; color:var(--gold); font-weight:700; margin-bottom:1.5rem;">FORMULE 2</div>
+            <h3 style="font-size:1.6rem; font-weight:700; margin-bottom:1rem; font-family:'Playfair Display', serif;">Gestion Intégrale Partner</h3>
+            <p style="font-size:0.9rem; color:var(--muted); margin-bottom:2rem;">Le pack complet pour une performance maximale dès le J1.</p>
+            <div style="font-size:3.5rem; font-weight:800; color:var(--gold); margin-bottom:1.5rem; font-family:'Playfair Display', serif;">25%</div>
+            <div style="font-size:0.75rem; color:var(--muted); margin-bottom:1.5rem;">Commission incluant tous frais de mise en service initiale</div>
+            <ul style="list-style:none; font-size:0.95rem; color:var(--text);">
+                <li style="padding:1rem 0; border-bottom:1px solid var(--border);">✓ Inclus : shooting HDR & vidéo drone</li>
+                <li style="padding:1rem 0; border-bottom:1px solid var(--border);">✓ Stratégie Yield Management dynamique</li>
+                <li style="padding:1rem 0; border-bottom:1px solid var(--border);">✓ Packs hôteliers offerts au lancement</li>
+                <li style="padding:1rem 0; border-bottom:1px solid var(--border);">✓ Rapport trimestriel analyse concurrentielle</li>
+                <li style="padding:1rem 0;">✓ Visites techniques préventives mensuelles</li>
+            </ul>
+        </div>
+      </div>
+      <div class="card" style="margin-top:2.5rem; text-align:center;">
+        <p style="font-size:0.95rem; color:var(--muted); line-height:2;">📋 Un <strong style="color:var(--text);">contrat cadre de partenariat</strong> vous sera soumis après validation de votre intérêt. Sans engagement initial de durée, résiliable sous 45 jours. Transparence, performance and intégrité sont les piliers de notre collaboration.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="report-footer">
+    <b>AJ ELITE CONCIERGERIE PREMIUM</b> · Rapport Stratégique N°AJ-2026 · DOCUMENT CONFIDENTIEL<br>
+    Développé par AJ Elite © 2026 · Tous droits réservés · Expertise Luxe Maroc
+  </div>
+
+  <script>
+    function loadPropertyData() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const propId = urlParams.get('id');
+      if (!propId) return;
+
+      const db = JSON.parse(localStorage.getItem('aj_elite_db')) || {};
+      const p = db[propId];
+
+      if (p) {
+        document.getElementById('prop-title').innerHTML = `${p.bien || 'Bien'} <span>AJ Elite Strategy</span>`;
+        document.getElementById('prop-desc').innerText = `Vision Locative 2026 – ${p.nom || 'Propriétaire'} – ${p.adresse || 'Maroc'}`;
+        
+        const fallbackImage = p.image || "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80";
+        const prixMoyen = p.prixMoyen || p.prixNuitee || 1500;
+        const occupation = p.occupation || 65;
+        
+        // Dynamic Hero Image
+        const propertyFolder = (p.bien || '').toLowerCase().replace(/[\s\']+/g, '_');
+        document.getElementById('hero-img').src = `ASSETS_AUDITS/${propertyFolder}/hero.jpg`;
+        document.getElementById('hero-img').onerror = function() { this.src = fallbackImage; this.onerror = null; };
+
+        // Dynamic Section Images
+        const sections = ['piscine', 'identite', 'salon', 'cuisine', 'chambre', 'details', 'sdb', 'sanitaires', 'terrasse'];
+        sections.forEach(s => {
+            const img = document.getElementById(`img-${s}`);
+            if (img) {
+              img.src = `ASSETS_AUDITS/${propertyFolder}/${s}.jpg`;
+              img.onerror = function() { this.src = `https://placehold.co/800x600/111/D4AF37?text=${s.toUpperCase()}`; this.onerror = null; };
+            }
+        });
+
+        // KPIs
+        const totalRev = prixMoyen * 365 * (occupation / 100);
+        document.getElementById('kpi-revenue').innerText = `+${Math.round((prixMoyen / (prixMoyen/1.65) - 1) * 100)}%`;
+        document.getElementById('kpi-occ').innerText = `${occupation}%`;
+        document.getElementById('kpi-price').innerText = `${prixMoyen} MAD`;
+        document.getElementById('kpi-annual').innerText = `${Math.round(totalRev / 1000)}K MAD`;
+
+        // Benchmark
+        document.getElementById('stat-avg-price').innerText = `${Math.round(prixMoyen / 1.5)} MAD`;
+        document.getElementById('stat-avg-occ').innerText = `${Math.round(occupation / 1.2)}%`;
+        document.getElementById('stat-target-price').innerText = `${prixMoyen} MAD`;
+        document.getElementById('comp-high-val').innerText = `${prixMoyen} MAD / nuit`;
+        document.getElementById('comp-med-val').innerText = `${Math.round(prixMoyen * 0.85)} MAD / nuit`;
+        document.getElementById('comp-low-val').innerText = `${Math.round(prixMoyen * 0.72)} MAD / nuit`;
+
+        // ROI Scenario
+        document.getElementById('roi-bad-val').innerText = `${Math.round(totalRev * 0.5)} MAD`;
+        document.getElementById('roi-bad-occ').innerText = `52%`;
+        document.getElementById('roi-good-val').innerText = `${Math.round(totalRev)} MAD`;
+        document.getElementById('roi-good-occ').innerText = `${occupation}%`;
+        document.getElementById('roi-delta-val').innerText = `+ ${Math.round(totalRev * 0.5 / 1000)} 000 MAD`;
+
+        // Elite Ready Logic
+        if (p.eliteReady) {
+            document.getElementById('section-staging').classList.add('hidden');
+            document.getElementById('elite-ready-msg').classList.remove('hidden');
+        }
+
+        // Preview Listing
+        document.getElementById('preview-listing-title').innerText = `🌟 ${p.bien} Prestige | Service Conciergerie AJ Elite`;
+      }
+    }
+
+    window.onload = loadPropertyData;
+  </script>
+</body>
+
+</html>

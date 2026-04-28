@@ -1,0 +1,34 @@
+{
+  "valuation_engine": "Concierge 2.0 Pricing AI - Morocco Master",
+  "data_vintage": "April 2026",
+  "base_currency": "MAD",
+  "locations": {
+    "Marrakech - Gueliz": { "base_rate": 1050, "range": "750 - 1400", "occ_rate": 0.72 },
+    "Marrakech - Hivernage": { "base_rate": 1400, "range": "950 - 1800", "occ_rate": 0.78 },
+    "Marrakech - Médina": { "base_rate": 3500, "range": "1800 - 6500", "occ_rate": 0.65 },
+    "Marrakech - Palmeraie": { "base_rate": 8500, "range": "3500 - 15000", "occ_rate": 0.81 },
+    "Casablanca - Anfa": { "base_rate": 1600, "range": "1100 - 2200", "occ_rate": 0.75 },
+    "Casablanca - Maârif": { "base_rate": 1100, "range": "800 - 1500", "occ_rate": 0.70 },
+    "Agadir - Marina/Corniche": { "base_rate": 1200, "range": "850 - 1800", "occ_rate": 0.75 },
+    "Agadir - Centre": { "base_rate": 750, "range": "500 - 1100", "occ_rate": 0.68 },
+    "Tanger - Malabata": { "base_rate": 1300, "range": "900 - 1900", "occ_rate": 0.72 },
+    "Tanger - Centre": { "base_rate": 850, "range": "600 - 1200", "occ_rate": 0.65 },
+    "Fès - Médina (Riad)": { "base_rate": 2200, "range": "1200 - 4500", "occ_rate": 0.58 },
+    "Fès - Ville Nouvelle": { "base_rate": 650, "range": "450 - 900", "occ_rate": 0.62 },
+    "Meknès - Centre": { "base_rate": 600, "range": "400 - 850", "occ_rate": 0.55 },
+    "Rabat - Hay Riad/Agdal": { "base_rate": 1500, "range": "1000 - 2000", "occ_rate": 0.78 }
+  },
+  "upscaling_modifiers": {
+    "Piscine Privée (Chauffée)": 1.25,
+    "Espace Spa / Hamam": 1.15,
+    "Rooftop / Solarium": 1.10,
+    "Duplex de Standing": 1.15,
+    "Majordome / Chef": 1.35
+  },
+  "seasonality": {
+    "High (Jan/Feb/Sep/Oct)": 1.45,
+    "Mid (Mar/Apr/Nov)": 1.1,
+    "Low (Jul/Aug/Dec)": 0.75
+  },
+  "management_fees": 0.20
+}

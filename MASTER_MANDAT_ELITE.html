@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandat de Gestion Elite | AJ CONCIERGERIE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --dark: #0a0a0f;
+            --gold: #d4a017;
+            --gold-light: #f1d592;
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+            --white: #ffffff;
+            --border: rgba(212, 160, 23, 0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--dark); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.6; padding: 40px; }
+
+        .paper {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--white);
+            color: #1a1a1a;
+            padding: 80px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            position: relative;
+            min-height: 1200px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 30px;
+            margin-bottom: 50px;
+        }
+
+        .logo { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: #000; }
+        .logo span { color: var(--gold); }
+
+        .contract-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .contract-title h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .contract-title p {
+            font-size: 14px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+        }
+
+        .section { margin-bottom: 30px; }
+        .section h2 {
+            font-size: 16px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 15px;
+            border-left: 4px solid var(--gold);
+            padding-left: 15px;
+        }
+
+        .parties-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+            background: #f8fafc;
+            padding: 30px;
+            border-radius: 8px;
+        }
+
+        .party h3 { font-size: 14px; color: #94a3b8; text-transform: uppercase; margin-bottom: 10px; }
+        .party p { font-size: 15px; font-weight: 600; }
+
+        .article { margin-bottom: 25px; }
+        .article-title { font-weight: 700; margin-bottom: 8px; font-size: 15px; }
+        .article-content { font-size: 14px; color: #444; text-align: justify; }
+
+        .signature-zone {
+            margin-top: 80px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+        }
+
+        .sig-box {
+            border-top: 1px solid #ddd;
+            padding-top: 20px;
+            height: 150px;
+        }
+
+        .sig-box p { font-size: 12px; color: #666; margin-bottom: 40px; }
+        .sig-placeholder { font-style: italic; color: #ccc; font-size: 14px; }
+
+        .no-print {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--gold);
+            color: #000;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 4px 15px rgba(212, 160, 23, 0.4);
+            z-index: 100;
+        }
+
+        @media print {
+            body { padding: 0; background: white; }
+            .paper { box-shadow: none; margin: 0; width: 100%; max-width: none; }
+            .no-print { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="no-print" onclick="window.print()">
+        <i class="fa-solid fa-print"></i> Imprimer le Mandat
+    </button>
+
+    <div class="paper">
+        <div class="header">
+            <div class="logo">AJ ELITE <span>CONCIERGERIE</span></div>
+            <div style="text-align: right; font-size: 12px; color: #666;">
+                Réf: <span id="mandat-ref">ELITE-2026-000</span><br>
+                Date: <span id="current-date">--/--/2026</span>
+            </div>
+        </div>
+
+        <div class="contract-title">
+            <h1>Mandat de Gestion Locative</h1>
+            <p>Standard Excellence AJ Elite</p>
+        </div>
+
+        <div class="section">
+            <h2>1. Identification des Parties</h2>
+            <div class="parties-grid">
+                <div class="party">
+                    <h3>Le Mandataire</h3>
+                    <p><strong>AJ ELITE CONCIERGERIE</strong></p>
+                    <p id="agence-adresse">Boulevard Hassan II, Agadir</p>
+                    <p id="agence-ice">ICE: 003918827000047</p>
+                </div>
+                <div class="party">
+                    <h3>Le Mandant</h3>
+                    <p><strong id="prop-nom">M. / Mme [Nom du Propriétaire]</strong></p>
+                    <p id="prop-adresse">[Adresse de résidence]</p>
+                    <p id="prop-tel">[Téléphone]</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>2. Objet du Mandat</h2>
+            <div class="article">
+                <div class="article-title">Article 1 : Désignation du Bien</div>
+                <div class="article-content">
+                    Le Mandant confie au Mandataire, qui l'accepte, la gestion locative en courte durée du bien immobilier suivant : 
+                    <strong id="prop-bien">[Nom du Bien]</strong>, situé à <span id="prop-adresse-bien">[Localisation]</span>.
+                </div>
+            </div>
+            <div class="article">
+                <div class="article-title">Article 2 : Missions du Mandataire</div>
+                <div class="article-content">
+                    Le Mandataire s'engage à assurer la commercialisation (Airbnb, Booking, etc.), la gestion des réservations, l'accueil des voyageurs (Check-in/out), l'entretien et le ménage professionnel du bien.
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>3. Conditions Financières</h2>
+            <div class="article">
+                <div class="article-title">Article 3 : Rémunération</div>
+                <div class="article-content">
+                    En contrepartie de ses services, le Mandataire percevra une commission de <strong id="prop-commission">20</strong>% sur le chiffre d'affaires locatif net généré. Les frais de ménage sont facturés directement aux voyageurs.
+                </div>
+            </div>
+            <div class="article">
+                <div class="article-title">Article 4 : Reddition de comptes</div>
+                <div class="article-content">
+                    Un rapport financier mensuel sera transmis au Mandant. Les fonds nets seront reversés au Mandant selon les modalités convenues (virement bancaire au Maroc ou à l'étranger).
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>4. Durée et Résiliation</h2>
+            <div class="article">
+                <div class="article-title">Article 5 : Durée</div>
+                <div class="article-content">
+                    Le présent mandat est conclu pour une durée d'un an, renouvelable par tacite reconduction. Il peut être résilié par l'une ou l'autre des parties avec un préavis de 45 jours.
+                </div>
+            </div>
+        </div>
+
+        <div class="signature-zone">
+            <div class="sig-box">
+                <p>Le Mandant (Lu et approuvé)</p>
+                <div class="sig-placeholder">Signature précédée de la mention manuscrite</div>
+            </div>
+            <div class="sig-box">
+                <p>Le Mandataire (Cachet et Signature)</p>
+                <div class="sig-placeholder">Pour AJ ELITE CONCIERGERIE</div>
+            </div>
+        </div>
+
+        <div style="position: absolute; bottom: 40px; left: 80px; right: 80px; font-size: 10px; color: #999; text-align: center;">
+            Document généré par AJ Elite Dashboard v3.0 - L'expertise au service de votre patrimoine.
+        </div>
+    </div>
+
+    <script>
+        function loadContractData() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const propId = urlParams.get('id');
+            const db = JSON.parse(localStorage.getItem('aj_elite_db')) || {};
+            const p = db[propId];
+            const agence = JSON.parse(localStorage.getItem('aj_elite_agence')) || {};
+
+            if (p) {
+                document.getElementById('prop-nom').innerText = p.nom;
+                document.getElementById('prop-adresse').innerText = p.adresse || 'Agadir, Maroc';
+                document.getElementById('prop-bien').innerText = p.bien;
+                document.getElementById('prop-adresse-bien').innerText = p.adresse || 'Agadir';
+                document.getElementById('prop-commission').innerText = p.commission || 20;
+                document.getElementById('mandat-ref').innerText = `ELITE-2026-${propId.toUpperCase().substring(0,4)}`;
+            }
+
+            if (agence) {
+                document.getElementById('agence-adresse').innerText = agence.adresse;
+                document.getElementById('agence-ice').innerText = 'ICE: ' + (agence.ice || '003918827000047');
+            }
+
+            document.getElementById('current-date').innerText = new Date().toLocaleDateString('fr-FR');
+        }
+        window.onload = loadContractData;
+    </script>
+</body>
+</html>
